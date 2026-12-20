@@ -18,7 +18,7 @@
   /* Игровая сцена */
   #scene { flex: 1; position: relative; overflow: hidden; transition: background 0.4s; touch-action: none; }
   .bg-room { background: linear-gradient(to bottom, #fef3c7 0%, #fde68a 70%, #d97706 70%, #b45309 100%); }
-  .bg-kitchen { background: linear-gradient(to bottom, #e0f2fe 0%, #bae6fd 70%, #94a3b8 70%, #64748b 100%); }
+  .bg-kitchen { background: linear-gradient(to bottom, #e0f2fe 0%, #bae6fd 70%, #cbd5e1 70%, #94a3b8 100%); }
   .bg-bath { background: linear-gradient(to bottom, #ccfbf1 0%, #99f6e4 70%, #0d9488 70%, #0f766e 100%); }
   .bg-school { background: linear-gradient(to bottom, #fef9c3 0%, #fef08a 70%, #ca8a04 70%, #a16207 100%); }
   .bg-canteen { background: linear-gradient(to bottom, #ffedd5 0%, #fed7aa 70%, #ea580c 70%, #c2410c 100%); }
@@ -27,23 +27,32 @@
   .bg-tuchka { background: linear-gradient(to bottom, #e0e7ff 0%, #c7d2fe 70%, #818cf8 70%, #4f46e5 100%); }
 
   /* Облачко речи */
-  #speech { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); background: #fff; padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 14px; font-weight: 600; color: #1e293b; z-index: 20; white-space: nowrap; transition: opacity 0.3s; pointer-events: none; }
+  #speech { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); background: #fff; padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 13px; font-weight: 700; color: #1e293b; z-index: 20; max-width: 85%; text-align: center; transition: transform 0.2s; pointer-events: none; }
   #speech::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-width: 8px 8px 0; border-style: solid; border-color: #fff transparent transparent; }
 
   /* Перетаскиваемый Кеша */
-  #kesha { position: absolute; width: 140px; height: 180px; left: 170px; top: 160px; cursor: grab; z-index: 15; transition: transform 0.1s; }
-  #kesha:active { cursor: grabbing; transform: scale(1.04); }
+  #kesha { position: absolute; width: 135px; height: 175px; left: 165px; top: 155px; cursor: grab; z-index: 15; transition: transform 0.1s; }
+  #kesha:active { cursor: grabbing; transform: scale(1.05); }
 
-  /* Объекты в комнатах */
-  .prop { position: absolute; z-index: 5; transition: transform 0.2s; }
-  #bathtub { right: 20px; bottom: 40px; width: 150px; height: 90px; background: #fff; border-radius: 15px 15px 45px 45px; border: 4px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #64748b; box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
-  #bathtub.water { background: #38bdf8; color: #fff; }
-  #bed { left: 20px; bottom: 45px; width: 140px; height: 75px; background: #ef4444; border-radius: 12px; border: 4px solid #7f1d1d; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 13px; }
-  #tsypa { left: 30px; bottom: 30px; width: 65px; height: 75px; cursor: pointer; z-index: 12; }
-  #friend-npc { right: 35px; bottom: 45px; width: 120px; height: 160px; z-index: 10; }
+  /* Нарисованная мебель и предметы */
+  .prop { position: absolute; z-index: 5; transition: transform 0.15s; cursor: pointer; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15)); }
+  .prop:active { transform: scale(0.95); }
 
-  /* Кнопка открытия чата */
-  #open-chat-btn { position: absolute; top: 15px; right: 15px; background: #2563eb; color: #fff; border: none; border-radius: 20px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 10px rgba(37,99,235,0.3); z-index: 25; }
+  #bed { left: 12px; bottom: 36px; width: 175px; height: 115px; }
+  #bathtub-svg { right: 14px; bottom: 34px; width: 185px; height: 125px; }
+  #fridge-svg { left: 12px; bottom: 45px; width: 105px; height: 185px; }
+  #table-set-svg { right: 14px; bottom: 34px; width: 165px; height: 115px; }
+
+  #tsypa { right: 20px; bottom: 28px; width: 62px; height: 72px; cursor: pointer; z-index: 12; transition: transform 0.15s; }
+  #tsypa:active { transform: scale(1.15) rotate(-8deg); }
+  #friend-npc { right: 30px; bottom: 42px; width: 120px; height: 160px; z-index: 10; }
+
+  /* Кнопки поверх сцены */
+  #open-chat-btn { position: absolute; top: 58px; right: 12px; background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; border: none; border-bottom: 3px solid #1e3a8a; border-radius: 20px; padding: 7px 13px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(37,99,235,0.3); z-index: 25; transition: all 0.1s; }
+  #open-chat-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+
+  #voice-toggle-btn { position: absolute; top: 58px; left: 12px; background: linear-gradient(180deg, #10b981, #059669); color: #fff; border: none; border-bottom: 3px solid #065f46; border-radius: 20px; padding: 7px 12px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(16,185,129,0.3); z-index: 25; transition: all 0.1s; }
+  #voice-toggle-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
 
   /* Чат с крестиком */
   #chat-modal { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(255,255,255,0.97); border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 50; display: none; flex-direction: column; max-height: 65%; border: 2px solid #bfdbfe; }
@@ -64,13 +73,48 @@
   #gear-area { flex: 1; background: #334155; border-radius: 16px; position: relative; overflow: hidden; }
   .gear-target { position: absolute; font-size: 32px; cursor: pointer; transition: transform 0.1s; }
 
-  /* Нижняя панель управления */
-  .controls { background: #f8fafc; padding: 10px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
-  .action-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-  .btn { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; color: #1e293b; }
-  .btn:active { background: #e2e8f0; }
-  .btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-  select { width: 100%; padding: 8px 12px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: 600; background: #fff; color: #0f172a; }
+  /* Объёмные кнопки с эффектами нажатия */
+  .controls { background: #f1f5f9; padding: 10px; border-top: 2px solid #e2e8f0; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
+  .action-row { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 4px 0; }
+  .btn { 
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #cbd5e1; 
+    border-bottom: 4px solid #94a3b8;
+    border-radius: 14px; 
+    padding: 8px 13px; 
+    font-size: 13px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    white-space: nowrap; 
+    flex-shrink: 0; 
+    color: #1e293b; 
+    transition: transform 0.08s, border-bottom-width 0.08s, box-shadow 0.15s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  }
+  .btn:active { 
+    transform: translateY(3px) scale(0.96); 
+    border-bottom-width: 1px; 
+    background: #e0f2fe;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  }
+  select { 
+    width: 100%; 
+    padding: 9px 12px; 
+    border-radius: 14px; 
+    border: 1px solid #cbd5e1; 
+    border-bottom: 4px solid #94a3b8;
+    font-size: 14px; 
+    font-weight: 700; 
+    background: #fff; 
+    color: #0f172a; 
+  }
+
+  /* Анимация всплывающих сердечек/звёздочек */
+  .fx-pop { position: absolute; pointer-events: none; font-size: 22px; z-index: 40; animation: floatUp 0.8s ease-out forwards; }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.7); }
+    100% { opacity: 0; transform: translateY(-55px) scale(1.3); }
+  }
 </style>
 </head>
 <body>
@@ -86,7 +130,8 @@
 
   <!-- Сцена -->
   <div id="scene" class="bg-room">
-    <div id="speech">Привет! Я Кеша! Потаскай меня по комнате!</div>
+    <div id="speech">Привет! Я Кеша! Нажимай на мебель и кнопки!</div>
+    <button id="voice-toggle-btn" onclick="toggleVoice()">🔊 Голос: ВКЛ</button>
     <button id="open-chat-btn" onclick="toggleChat(true)">💬 Чат с Кешей</button>
 
     <!-- Чат с крестиком -->
@@ -113,9 +158,81 @@
       <div id="gear-area"></div>
     </div>
 
-    <!-- Объекты локаций -->
-    <div id="bed" class="prop" onclick="sleepKesha()">🛏️ Кровать</div>
-    <div id="bathtub" class="prop" style="display:none;">🛁 Ванна (перетащи Кешу)</div>
+    <!-- 1. Нарисованная кровать Кеши (Комната) -->
+    <svg id="bed" class="prop" viewBox="0 0 210 135" onclick="sleepKesha()">
+      <rect x="14" y="95" width="12" height="32" rx="4" fill="#78350f"/>
+      <rect x="184" y="95" width="12" height="32" rx="4" fill="#78350f"/>
+      <path d="M12 28 Q12 16 24 16 L32 16 Q40 16 40 28 L40 98 L12 98 Z" fill="#92400e"/>
+      <rect x="18" y="26" width="16" height="44" rx="6" fill="#b45309"/>
+      <path d="M174 54 Q174 44 184 44 L190 44 Q198 44 198 54 L198 98 L174 98 Z" fill="#92400e"/>
+      <rect x="34" y="64" width="144" height="26" rx="8" fill="#fef3c7"/>
+      <rect x="38" y="46" width="44" height="22" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+      <path d="M74 60 L172 60 Q180 60 180 68 L180 92 L74 92 Z" fill="#2563eb"/>
+      <path d="M74 60 L92 60 L92 92 L74 92 Z" fill="#60a5fa"/>
+      <circle cx="115" cy="76" r="5" fill="#93c5fd"/>
+      <circle cx="140" cy="76" r="5" fill="#93c5fd"/>
+      <circle cx="165" cy="76" r="5" fill="#93c5fd"/>
+      <rect x="10" y="88" width="190" height="16" rx="6" fill="#78350f"/>
+    </svg>
+
+    <!-- 2. Нарисованная ванна (Ванная) -->
+    <svg id="bathtub-svg" class="prop" viewBox="0 0 220 150" style="display:none;" onclick="splashBath()">
+      <!-- Стойка душа и кран -->
+      <path d="M185 80 L185 20 Q185 10 172 10 L162 10" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <polygon points="154,10 170,10 166,18 158,18" fill="#cbd5e1"/>
+      <path d="M185 68 L168 68 L168 75" stroke="#64748b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Вода и пена (появляются при купании) -->
+      <g id="bath-water" style="display:none;">
+        <rect x="24" y="72" width="168" height="16" rx="8" fill="#38bdf8"/>
+        <circle cx="45" cy="72" r="10" fill="#fff"/>
+        <circle cx="65" cy="69" r="12" fill="#fff"/>
+        <circle cx="88" cy="72" r="9" fill="#fff"/>
+        <circle cx="112" cy="68" r="13" fill="#fff"/>
+        <circle cx="136" cy="71" r="11" fill="#fff"/>
+        <circle cx="158" cy="70" r="10" fill="#fff"/>
+      </g>
+      <!-- Ножки ванны -->
+      <path d="M46 125 L38 142 L52 142 Z" fill="#f59e0b"/>
+      <path d="M170 125 L178 142 L164 142 Z" fill="#f59e0b"/>
+      <!-- Чаша ванны -->
+      <path d="M18 80 L198 80 L188 118 Q184 130 168 130 L48 130 Q32 130 28 118 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+      <!-- Бортик ванны -->
+      <rect x="12" y="74" width="192" height="10" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    </svg>
+
+    <!-- 3. Нарисованный холодильник (Кухня) -->
+    <svg id="fridge-svg" class="prop" viewBox="0 0 120 210" style="display:none;" onclick="feed(20, 'Ого, в холодильнике свежие пряники и молоко!')">
+      <!-- Корпус холодильника -->
+      <rect x="12" y="10" width="96" height="190" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
+      <!-- Разделитель морозилки -->
+      <line x1="12" y1="72" x2="108" y2="72" stroke="#94a3b8" stroke-width="4"/>
+      <!-- Ручки -->
+      <rect x="92" y="34" width="6" height="24" rx="3" fill="#64748b"/>
+      <rect x="92" y="88" width="6" height="42" rx="3" fill="#64748b"/>
+      <!-- Магнитики на холодильнике -->
+      <circle cx="38" cy="36" r="7" fill="#ef4444"/>
+      <polygon points="62,28 68,42 56,42" fill="#facc15"/>
+      <rect x="34" y="95" width="14" height="14" rx="3" fill="#3b82f6"/>
+    </svg>
+
+    <!-- 4. Нарисованный стол и стул (Кухня) -->
+    <svg id="table-set-svg" class="prop" viewBox="0 0 200 135" style="display:none;" onclick="feed(15, 'Посидел за столом и попил вкусного чаю!')">
+      <!-- Стул (справа) -->
+      <rect x="158" y="38" width="10" height="88" rx="4" fill="#b45309"/>
+      <rect x="122" y="76" width="46" height="10" rx="4" fill="#d97706"/>
+      <rect x="126" y="86" width="8" height="40" rx="3" fill="#92400e"/>
+      <rect x="156" y="86" width="8" height="40" rx="3" fill="#92400e"/>
+      <!-- Стол (слева) -->
+      <rect x="24" y="68" width="10" height="58" rx="3" fill="#78350f"/>
+      <rect x="104" y="68" width="10" height="58" rx="3" fill="#78350f"/>
+      <rect x="12" y="58" width="114" height="12" rx="6" fill="#b45309"/>
+      <!-- Тарелка с пряниками и кружка на столе -->
+      <ellipse cx="52" cy="56" rx="22" ry="4" fill="#e2e8f0"/>
+      <circle cx="46" cy="52" r="5" fill="#d97706"/>
+      <circle cx="56" cy="52" r="5" fill="#b45309"/>
+      <rect x="88" y="42" width="14" height="16" rx="3" fill="#ef4444"/>
+      <path d="M102 46 Q108 46 108 50 Q108 54 102 54" stroke="#ef4444" stroke-width="3" fill="none"/>
+    </svg>
 
     <!-- Цыпа -->
     <svg id="tsypa" viewBox="0 0 100 110" onclick="say('Цыпа: Пи-пи-пи!')">
@@ -133,27 +250,21 @@
 
     <!-- Кеша (векторный, срисован с референса) -->
     <svg id="kesha" viewBox="0 0 160 210">
-      <!-- Уши -->
       <circle cx="38" cy="35" r="16" fill="#f97316"/>
       <circle cx="122" cy="35" r="16" fill="#f97316"/>
-      <!-- Лапы и ноги -->
       <rect x="20" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(20 30 120)"/>
       <rect x="116" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(-20 130 120)"/>
       <rect x="48" y="155" width="24" height="42" rx="8" fill="#f97316"/>
       <rect x="88" y="155" width="24" height="42" rx="8" fill="#f97316"/>
       <path d="M48 190 L72 190 L72 197 L48 197 Z" fill="#451a03"/>
       <path d="M88 190 L112 190 L112 197 L88 197 Z" fill="#451a03"/>
-      <!-- Туловище и одежда -->
       <rect x="44" y="105" width="72" height="60" rx="22" fill="#f97316"/>
       <g id="kesha-clothes">
-        <!-- Синяя жилетка с голубыми ромбами -->
         <path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/>
         <polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/>
         <polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>
       </g>
-      <!-- Большая прямоугольно-закруглённая голова -->
       <rect x="22" y="22" width="116" height="92" rx="42" fill="#f97316"/>
-      <!-- Близко посаженные глаза и брови -->
       <rect x="64" y="42" width="8" height="3" rx="1.5" fill="#451a03"/>
       <rect x="88" y="42" width="8" height="3" rx="1.5" fill="#451a03"/>
       <circle cx="71" cy="54" r="7" fill="#fff"/>
@@ -162,11 +273,8 @@
       <circle cx="88" cy="54" r="4.5" fill="#000"/>
       <circle cx="70" cy="52" r="1.5" fill="#fff"/>
       <circle cx="86" cy="52" r="1.5" fill="#fff"/>
-      <!-- Большой чёрный нос -->
       <rect x="62" y="61" width="36" height="26" rx="12" fill="#171717"/>
-      <!-- Улыбка сбоку -->
       <path d="M106 76 Q116 86 104 96" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <!-- Шляпа (скрыта по умолчанию) -->
       <g id="kesha-hat" style="display:none;"></g>
     </svg>
   </div>
@@ -196,6 +304,78 @@
 <script>
   let stats = { hunger: 80, energy: 85, clean: 90, happy: 95 };
   let outfitIdx = 0, hatIdx = 0, gearScore = 0;
+  let voiceEnabled = true;
+
+  /* Генератор звуковых эффектов (Web Audio API — работает без внешних файлов!) */
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playSound(type) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (type === 'pop') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+      osc.start(now); osc.stop(now + 0.09);
+    } else if (type === 'splash') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(120, now + 0.25);
+      gain.gain.setValueAtTime(0.25, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'eat') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.setValueAtTime(330, now + 0.08);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+      osc.start(now); osc.stop(now + 0.16);
+    }
+  }
+
+  /* Всплывающий визуальный эффект */
+  function spawnFX(emoji) {
+    const sc = document.getElementById('scene');
+    const el = document.createElement('div');
+    el.className = 'fx-pop';
+    el.textContent = emoji;
+    el.style.left = (parseInt(kesha.style.left || 165) + 50) + 'px';
+    el.style.top = (parseInt(kesha.style.top || 155) - 10) + 'px';
+    sc.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+  }
+
+  /* Голос Кеши (озвучка текста) */
+  function speakKesha(text) {
+    if (!voiceEnabled || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ru-RU';
+    utter.pitch = 1.45; // высокий весёлый голос медвежонка
+    utter.rate = 1.12;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleVoice() {
+    playSound('pop');
+    voiceEnabled = !voiceEnabled;
+    const btn = document.getElementById('voice-toggle-btn');
+    btn.textContent = voiceEnabled ? '🔊 Голос: ВКЛ' : '🔇 Голос: ВЫКЛ';
+    btn.style.background = voiceEnabled ? 'linear-gradient(180deg, #10b981, #059669)' : '#64748b';
+    if (voiceEnabled) speakKesha('Голос включён!');
+  }
+
+  /* Звук и анимация на все кнопки */
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('btn')) playSound('pop');
+  });
 
   const outfits = [
     `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/><polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/><polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>`,
@@ -239,18 +419,23 @@
     }
   }
 
-  function say(text) {
+  function say(text, speak = true) {
     const sp = document.getElementById('speech');
     sp.textContent = text;
-    sp.style.opacity = 1;
+    sp.style.transform = 'translateX(-50%) scale(1.06)';
+    setTimeout(() => sp.style.transform = 'translateX(-50%) scale(1)', 180);
+    if (speak) speakKesha(text);
   }
 
   function changeLocation(loc) {
+    playSound('pop');
     const scene = document.getElementById('scene');
     scene.className = 'bg-' + loc;
-    document.getElementById('bed').style.display = loc === 'room' ? 'flex' : 'none';
-    document.getElementById('bathtub').style.display = loc === 'bath' ? 'flex' : 'none';
-    document.getElementById('tsypa').style.display = (loc === 'room' || loc === 'kitchen') ? 'block' : 'none';
+    document.getElementById('bed').style.display = loc === 'room' ? 'block' : 'none';
+    document.getElementById('bathtub-svg').style.display = loc === 'bath' ? 'block' : 'none';
+    document.getElementById('fridge-svg').style.display = loc === 'kitchen' ? 'block' : 'none';
+    document.getElementById('table-set-svg').style.display = loc === 'kitchen' ? 'block' : 'none';
+    document.getElementById('tsypa').style.display = loc === 'room' ? 'block' : 'none';
     
     const friend = document.getElementById('friend-npc');
     const act = document.getElementById('context-actions');
@@ -258,13 +443,13 @@
 
     if (loc === 'room') {
       act.innerHTML = `<button class="btn" onclick="sleepKesha()">💤 Поспать</button><button class="btn" onclick="say('Цыпа, смотри какой гаечный ключ!')">🐥 Поиграть с Цыпой</button>`;
-      say('Мы дома! Тут уютно!');
+      say('Мы дома! Нажми на кровать, чтобы поспать!');
     } else if (loc === 'kitchen') {
       act.innerHTML = `<button class="btn" onclick="feed(20, 'Ммм, вкусный пряник!')">🍪 Дать пряник</button><button class="btn" onclick="feed(15, 'Компот супер!')">🥤 Напоить</button>`;
-      say('Ура, кухня! Есть пряники?');
+      say('Ура, кухня! Нажми на холодильник или стол!');
     } else if (loc === 'bath') {
       act.innerHTML = `<button class="btn" onclick="splashBath()">💦 Помыть в ванне</button>`;
-      say('Перетащи меня прямо в ванну!');
+      say('Перетащи меня в ванну или нажми на неё!');
     } else if (loc === 'school') {
       friend.innerHTML = foxSVG; friend.style.display = 'block';
       act.innerHTML = `<button class="btn" onclick="eatLunchbox()">🍱 Съесть ланч-бокс</button><button class="btn" onclick="say('Лисичка: Кеша, готов к уроку?')">🦊 Болтать с Лисичкой</button>`;
@@ -287,27 +472,43 @@
     }
   }
 
-  function feed(val, msg) { stats.hunger += val; stats.happy += 5; say(msg); updateUI(); }
+  function feed(val, msg) { playSound('eat'); spawnFX('🍪'); stats.hunger += val; stats.happy += 5; say(msg); updateUI(); }
   function eatLunchbox() { feed(18, 'Ланч-бокс на перемене — объедение!'); }
-  function sleepKesha() { stats.energy += 30; say('Хр-р-р... Выспался и готов изобретать!'); updateUI(); }
-  function playPark() { stats.happy += 15; stats.energy -= 10; say('Уи-и-и! Вот это веселье!'); updateUI(); }
-  function useTool() { stats.happy += 12; say('Вжик-вжик! Собираю новый мега-прибор!'); updateUI(); }
+  function sleepKesha() {
+    playSound('pop');
+    spawnFX('💤');
+    stats.energy += 30;
+    kesha.style.left = '35px';
+    kesha.style.top = '185px';
+    say('Хр-р-р... Выспался на мягкой подушке!');
+    updateUI();
+  }
+  function playPark() { spawnFX('⭐'); stats.happy += 15; stats.energy -= 10; say('Уи-и-и! Вот это веселье!'); updateUI(); }
+  function useTool() { spawnFX('⚙️'); stats.happy += 12; say('Вжик-вжик! Собираю новый мега-прибор!'); updateUI(); }
 
+  let lastSplash = 0;
   function splashBath() {
-    const tub = document.getElementById('bathtub');
-    tub.classList.add('water');
+    if (Date.now() - lastSplash < 900) return;
+    lastSplash = Date.now();
+    playSound('splash');
+    spawnFX('🫧');
+    document.getElementById('bath-water').style.display = 'block';
+    kesha.style.left = '225px';
+    kesha.style.top = '185px';
     stats.clean = 100; stats.happy += 10;
-    say('Бултых! Ой, тёплая водичка, класс!');
+    say('Бултых! Ой, тёплая водичка и пузыри, класс!');
     updateUI();
   }
 
   function changeClothes() {
+    spawnFX('✨');
     outfitIdx = (outfitIdx + 1) % outfits.length;
     document.getElementById('kesha-clothes').innerHTML = outfits[outfitIdx];
     say('Оцени мой новый прикид!');
   }
 
   function changeHat() {
+    spawnFX('🎩');
     hatIdx = (hatIdx + 1) % hats.length;
     const h = document.getElementById('kesha-hat');
     h.innerHTML = hats[hatIdx];
@@ -317,6 +518,7 @@
 
   /* Чат с Кешей */
   function toggleChat(open) {
+    playSound('pop');
     document.getElementById('chat-modal').style.display = open ? 'flex' : 'none';
   }
 
@@ -324,6 +526,7 @@
     const inp = document.getElementById('chat-input');
     const text = inp.value.trim();
     if (!text) return;
+    playSound('pop');
     addChatMsg(text, 'user');
     inp.value = '';
 
@@ -337,7 +540,8 @@
       else if (low.includes('цып')) reply = 'Цыпа — мой верный помощник, правда, иногда путается под ногами!';
       else if (low.includes('ванн') || low.includes('мыт')) reply = 'Перетащи меня в ванную — я с удовольствием поплюхаюсь!';
       addChatMsg(reply, 'kesha');
-    }, 400);
+      speakKesha(reply);
+    }, 350);
   }
 
   function addChatMsg(txt, cls) {
@@ -360,6 +564,7 @@
   }
 
   function closePhone() {
+    playSound('pop');
     document.getElementById('phone-modal').style.display = 'none';
     clearInterval(gearTimer);
   }
@@ -372,6 +577,7 @@
     g.style.left = Math.random() * (area.clientWidth - 40) + 'px';
     g.style.top = Math.random() * (area.clientHeight - 40) + 'px';
     g.onclick = () => {
+      playSound('pop');
       gearScore++;
       document.getElementById('gear-score').textContent = gearScore;
       stats.happy += 2; updateUI();
@@ -405,7 +611,7 @@
     kesha.style.top = y + 'px';
 
     // Проверка попадания в ванну
-    const tub = document.getElementById('bathtub');
+    const tub = document.getElementById('bathtub-svg');
     if (tub.style.display !== 'none') {
       const kRect = kesha.getBoundingClientRect();
       const tRect = tub.getBoundingClientRect();
