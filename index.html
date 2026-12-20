@@ -3,12 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Тамагочи Кеша — Ми-ми-мишки</title>
+<title>Тамагочи Кеша Онлайн — Ми-ми-мишки</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { margin: 0; padding: 0; background: #e8f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
   #app { width: 100%; max-width: 480px; height: 100vh; max-height: 850px; background: #fff; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden; position: relative; }
   
+  /* Экран входа для мультиплеера */
+  #login-screen { position: absolute; inset: 0; background: linear-gradient(180deg, #fef3c7 0%, #bae6fd 100%); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+  .login-card { background: #fff; padding: 22px; border-radius: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.15); width: 100%; max-width: 340px; }
+  .login-card h2 { margin: 0 0 8px 0; color: #1e293b; font-size: 20px; }
+  .login-card p { margin: 0 0 16px 0; color: #64748b; font-size: 13px; }
+  .login-card input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid #cbd5e1; font-size: 15px; font-weight: 600; margin-bottom: 14px; outline: none; text-align: center; }
+  .login-card input:focus { border-color: #2563eb; }
+  .char-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .char-opt { border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 6px; cursor: pointer; font-weight: bold; font-size: 13px; background: #f8fafc; transition: all 0.15s; }
+  .char-opt.selected { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; transform: scale(1.04); }
+  .start-btn { width: 100%; padding: 13px; border: none; border-bottom: 4px solid #1e3a8a; border-radius: 16px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
+  .start-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+
   /* Верхняя панель статов */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; z-index: 10; }
   .stat { background: #fff; padding: 6px; border-radius: 10px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-size: 12px; }
@@ -27,12 +40,15 @@
   .bg-tuchka { background: linear-gradient(to bottom, #e0e7ff 0%, #c7d2fe 70%, #818cf8 70%, #4f46e5 100%); }
 
   /* Облачко речи */
-  #speech { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); background: #fff; padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 13px; font-weight: 700; color: #1e293b; z-index: 20; max-width: 85%; text-align: center; transition: transform 0.2s; pointer-events: none; }
+  #speech { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: #fff; padding: 7px 14px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 13px; font-weight: 700; color: #1e293b; z-index: 20; max-width: 88%; text-align: center; transition: transform 0.2s; pointer-events: none; }
   #speech::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-width: 8px 8px 0; border-style: solid; border-color: #fff transparent transparent; }
 
-  /* Перетаскиваемый Кеша */
-  #kesha { position: absolute; width: 135px; height: 175px; left: 165px; top: 155px; cursor: grab; z-index: 15; transition: transform 0.1s; }
-  #kesha:active { cursor: grabbing; transform: scale(1.05); }
+  /* Игроки (свой и сетевые) */
+  .player-wrap { position: absolute; width: 130px; height: 185px; display: flex; flex-direction: column; align-items: center; transition: left 0.25s linear, top 0.25s linear; pointer-events: none; }
+  #my-player { left: 160px; top: 155px; cursor: grab; z-index: 16; pointer-events: auto; transition: none; }
+  #my-player:active { cursor: grabbing; transform: scale(1.04); }
+  .nick-tag { background: rgba(15, 23, 42, 0.78); color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; margin-bottom: 2px; white-space: nowrap; }
+  #my-player .nick-tag { background: #2563eb; }
 
   /* Нарисованная мебель и предметы */
   .prop { position: absolute; z-index: 5; transition: transform 0.15s; cursor: pointer; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15)); }
@@ -45,33 +61,33 @@
 
   #tsypa { right: 20px; bottom: 28px; width: 62px; height: 72px; cursor: pointer; z-index: 12; transition: transform 0.15s; }
   #tsypa:active { transform: scale(1.15) rotate(-8deg); }
-  #friend-npc { right: 30px; bottom: 42px; width: 120px; height: 160px; z-index: 10; }
 
   /* Кнопки поверх сцены */
-  #open-chat-btn { position: absolute; top: 58px; right: 12px; background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; border: none; border-bottom: 3px solid #1e3a8a; border-radius: 20px; padding: 7px 13px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(37,99,235,0.3); z-index: 25; transition: all 0.1s; }
-  #open-chat-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+  #open-chat-btn { position: absolute; top: 56px; right: 12px; background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; border: none; border-bottom: 3px solid #1e3a8a; border-radius: 20px; padding: 7px 12px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(37,99,235,0.3); z-index: 25; }
+  #voice-toggle-btn { position: absolute; top: 56px; left: 12px; background: linear-gradient(180deg, #10b981, #059669); color: #fff; border: none; border-bottom: 3px solid #065f46; border-radius: 20px; padding: 7px 11px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(16,185,129,0.3); z-index: 25; }
+  #online-badge { position: absolute; top: 94px; left: 12px; background: rgba(255,255,255,0.9); color: #0f172a; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
 
-  #voice-toggle-btn { position: absolute; top: 58px; left: 12px; background: linear-gradient(180deg, #10b981, #059669); color: #fff; border: none; border-bottom: 3px solid #065f46; border-radius: 20px; padding: 7px 12px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(16,185,129,0.3); z-index: 25; transition: all 0.1s; }
-  #voice-toggle-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
-
-  /* Чат с крестиком */
-  #chat-modal { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(255,255,255,0.97); border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 50; display: none; flex-direction: column; max-height: 65%; border: 2px solid #bfdbfe; }
-  .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #eff6ff; border-radius: 16px 16px 0 0; border-bottom: 1px solid #dbeafe; }
-  .chat-header span { font-weight: bold; color: #1e3a8a; font-size: 15px; }
-  #close-chat-btn { background: #ef4444; color: #fff; border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
-  #chat-messages { padding: 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; max-height: 200px; }
-  .msg { padding: 8px 12px; border-radius: 14px; font-size: 13px; max-width: 82%; line-height: 1.3; }
-  .msg.kesha { background: #f1f5f9; color: #0f172a; align-self: flex-start; }
-  .msg.user { background: #2563eb; color: #fff; align-self: flex-end; }
+  /* Чат с крестиком и вкладками */
+  #chat-modal { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(255,255,255,0.98); border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 50; display: none; flex-direction: column; max-height: 70%; border: 2px solid #bfdbfe; }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #eff6ff; border-radius: 16px 16px 0 0; border-bottom: 1px solid #dbeafe; gap: 6px; }
+  .chat-tabs { display: flex; gap: 6px; }
+  .chat-tab { border: none; background: #dbeafe; color: #1e3a8a; padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .chat-tab.active { background: #2563eb; color: #fff; }
+  #close-chat-btn { background: #ef4444; color: #fff; border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  #chat-messages { padding: 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; max-height: 220px; }
+  .msg { padding: 7px 12px; border-radius: 14px; font-size: 13px; max-width: 85%; line-height: 1.35; word-wrap: break-word; }
+  .msg.other { background: #f1f5f9; color: #0f172a; align-self: flex-start; }
+  .msg.me { background: #2563eb; color: #fff; align-self: flex-end; }
+  .msg-author { font-size: 10px; font-weight: bold; opacity: 0.75; margin-bottom: 2px; display: block; }
   .chat-input-row { display: flex; gap: 6px; padding: 8px; border-top: 1px solid #e2e8f0; }
   .chat-input-row input { flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 20px; font-size: 13px; outline: none; }
   .chat-input-row button { background: #2563eb; color: #fff; border: none; border-radius: 20px; padding: 0 14px; font-weight: bold; cursor: pointer; }
 
-  /* Модальное окно мини-игры в телефоне */
+  /* Телефон с мини-игрой */
   #phone-modal { position: absolute; inset: 20px; background: #1e293b; border-radius: 28px; border: 6px solid #0f172a; z-index: 60; display: none; flex-direction: column; color: #fff; padding: 16px; }
   .phone-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   #gear-area { flex: 1; background: #334155; border-radius: 16px; position: relative; overflow: hidden; }
-  .gear-target { position: absolute; font-size: 32px; cursor: pointer; transition: transform 0.1s; }
+  .gear-target { position: absolute; font-size: 32px; cursor: pointer; }
 
   /* Объёмные кнопки с эффектами нажатия */
   .controls { background: #f1f5f9; padding: 10px; border-top: 2px solid #e2e8f0; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
@@ -109,7 +125,6 @@
     color: #0f172a; 
   }
 
-  /* Анимация всплывающих сердечек/звёздочек */
   .fx-pop { position: absolute; pointer-events: none; font-size: 22px; z-index: 40; animation: floatUp 0.8s ease-out forwards; }
   @keyframes floatUp {
     0% { opacity: 1; transform: translateY(0) scale(0.7); }
@@ -120,6 +135,21 @@
 <body>
 
 <div id="app">
+  <!-- Экран входа для игроков -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h2>🐻 Ми-ми-мишки Онлайн</h2>
+      <p>Введи свой ник и выбери героя, чтобы играть вместе с друзьями!</p>
+      <input type="text" id="nick-input" placeholder="Твой ник (например, из Likee)" maxlength="16">
+      <div class="char-picker">
+        <div class="char-opt selected" onclick="selectHero('kesha', this)">🐻 Кеша</div>
+        <div class="char-opt" onclick="selectHero('fox', this)">🦊 Лисичка</div>
+        <div class="char-opt" onclick="selectHero('tuchka', this)">🐻‍❄️ Тучка</div>
+      </div>
+      <button class="start-btn" onclick="joinGame()">🚀 Войти в игру</button>
+    </div>
+  </div>
+
   <!-- Статы -->
   <div class="stats">
     <div class="stat">🍽️ Сытость <span id="v-hunger">80</span>%<div class="bar"><div id="b-hunger" class="fill" style="width:80%;background:#22c55e;"></div></div></div>
@@ -130,21 +160,23 @@
 
   <!-- Сцена -->
   <div id="scene" class="bg-room">
-    <div id="speech">Привет! Я Кеша! Нажимай на мебель и кнопки!</div>
+    <div id="speech">Привет! Потаскай своего героя по комнате!</div>
     <button id="voice-toggle-btn" onclick="toggleVoice()">🔊 Голос: ВКЛ</button>
-    <button id="open-chat-btn" onclick="toggleChat(true)">💬 Чат с Кешей</button>
+    <button id="open-chat-btn" onclick="toggleChat(true)">💬 Чат онлайн</button>
+    <div id="online-badge">🟢 В комнате: <span id="online-count">1</span></div>
 
-    <!-- Чат с крестиком -->
+    <!-- Чат с вкладками и крестиком -->
     <div id="chat-modal">
       <div class="chat-header">
-        <span>🐻 Чат с Кешей</span>
+        <div class="chat-tabs">
+          <button class="chat-tab active" id="tab-global" onclick="switchChatTab('global')">🌍 Все игроки</button>
+          <button class="chat-tab" id="tab-kesha" onclick="switchChatTab('kesha')">🐻 Кеша</button>
+        </div>
         <button id="close-chat-btn" onclick="toggleChat(false)" title="Закрыть чат">✕</button>
       </div>
-      <div id="chat-messages">
-        <div class="msg kesha">Привет! Спроси меня про изобретения, пряники, Лисичку или Тучку!</div>
-      </div>
+      <div id="chat-messages"></div>
       <div class="chat-input-row">
-        <input type="text" id="chat-input" placeholder="Напиши Кеше..." onkeydown="if(event.key==='Enter') sendMsg()">
+        <input type="text" id="chat-input" placeholder="Напиши сообщение..." onkeydown="if(event.key==='Enter') sendMsg()">
         <button onclick="sendMsg()">➤</button>
       </div>
     </div>
@@ -158,7 +190,7 @@
       <div id="gear-area"></div>
     </div>
 
-    <!-- 1. Нарисованная кровать Кеши (Комната) -->
+    <!-- Нарисованная кровать -->
     <svg id="bed" class="prop" viewBox="0 0 210 135" onclick="sleepKesha()">
       <rect x="14" y="95" width="12" height="32" rx="4" fill="#78350f"/>
       <rect x="184" y="95" width="12" height="32" rx="4" fill="#78350f"/>
@@ -175,108 +207,64 @@
       <rect x="10" y="88" width="190" height="16" rx="6" fill="#78350f"/>
     </svg>
 
-    <!-- 2. Нарисованная ванна (Ванная) -->
+    <!-- Нарисованная ванна -->
     <svg id="bathtub-svg" class="prop" viewBox="0 0 220 150" style="display:none;" onclick="splashBath()">
-      <!-- Стойка душа и кран -->
       <path d="M185 80 L185 20 Q185 10 172 10 L162 10" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
       <polygon points="154,10 170,10 166,18 158,18" fill="#cbd5e1"/>
       <path d="M185 68 L168 68 L168 75" stroke="#64748b" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <!-- Вода и пена (появляются при купании) -->
       <g id="bath-water" style="display:none;">
         <rect x="24" y="72" width="168" height="16" rx="8" fill="#38bdf8"/>
-        <circle cx="45" cy="72" r="10" fill="#fff"/>
-        <circle cx="65" cy="69" r="12" fill="#fff"/>
-        <circle cx="88" cy="72" r="9" fill="#fff"/>
-        <circle cx="112" cy="68" r="13" fill="#fff"/>
-        <circle cx="136" cy="71" r="11" fill="#fff"/>
-        <circle cx="158" cy="70" r="10" fill="#fff"/>
+        <circle cx="45" cy="72" r="10" fill="#fff"/><circle cx="65" cy="69" r="12" fill="#fff"/>
+        <circle cx="88" cy="72" r="9" fill="#fff"/><circle cx="112" cy="68" r="13" fill="#fff"/>
+        <circle cx="136" cy="71" r="11" fill="#fff"/><circle cx="158" cy="70" r="10" fill="#fff"/>
       </g>
-      <!-- Ножки ванны -->
-      <path d="M46 125 L38 142 L52 142 Z" fill="#f59e0b"/>
-      <path d="M170 125 L178 142 L164 142 Z" fill="#f59e0b"/>
-      <!-- Чаша ванны -->
+      <path d="M46 125 L38 142 L52 142 Z" fill="#f59e0b"/><path d="M170 125 L178 142 L164 142 Z" fill="#f59e0b"/>
       <path d="M18 80 L198 80 L188 118 Q184 130 168 130 L48 130 Q32 130 28 118 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
-      <!-- Бортик ванны -->
       <rect x="12" y="74" width="192" height="10" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
     </svg>
 
-    <!-- 3. Нарисованный холодильник (Кухня) -->
+    <!-- Нарисованный холодильник -->
     <svg id="fridge-svg" class="prop" viewBox="0 0 120 210" style="display:none;" onclick="feed(20, 'Ого, в холодильнике свежие пряники и молоко!')">
-      <!-- Корпус холодильника -->
       <rect x="12" y="10" width="96" height="190" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
-      <!-- Разделитель морозилки -->
       <line x1="12" y1="72" x2="108" y2="72" stroke="#94a3b8" stroke-width="4"/>
-      <!-- Ручки -->
       <rect x="92" y="34" width="6" height="24" rx="3" fill="#64748b"/>
       <rect x="92" y="88" width="6" height="42" rx="3" fill="#64748b"/>
-      <!-- Магнитики на холодильнике -->
-      <circle cx="38" cy="36" r="7" fill="#ef4444"/>
-      <polygon points="62,28 68,42 56,42" fill="#facc15"/>
+      <circle cx="38" cy="36" r="7" fill="#ef4444"/><polygon points="62,28 68,42 56,42" fill="#facc15"/>
       <rect x="34" y="95" width="14" height="14" rx="3" fill="#3b82f6"/>
     </svg>
 
-    <!-- 4. Нарисованный стол и стул (Кухня) -->
+    <!-- Нарисованный стол и стул -->
     <svg id="table-set-svg" class="prop" viewBox="0 0 200 135" style="display:none;" onclick="feed(15, 'Посидел за столом и попил вкусного чаю!')">
-      <!-- Стул (справа) -->
       <rect x="158" y="38" width="10" height="88" rx="4" fill="#b45309"/>
       <rect x="122" y="76" width="46" height="10" rx="4" fill="#d97706"/>
       <rect x="126" y="86" width="8" height="40" rx="3" fill="#92400e"/>
       <rect x="156" y="86" width="8" height="40" rx="3" fill="#92400e"/>
-      <!-- Стол (слева) -->
       <rect x="24" y="68" width="10" height="58" rx="3" fill="#78350f"/>
       <rect x="104" y="68" width="10" height="58" rx="3" fill="#78350f"/>
       <rect x="12" y="58" width="114" height="12" rx="6" fill="#b45309"/>
-      <!-- Тарелка с пряниками и кружка на столе -->
       <ellipse cx="52" cy="56" rx="22" ry="4" fill="#e2e8f0"/>
-      <circle cx="46" cy="52" r="5" fill="#d97706"/>
-      <circle cx="56" cy="52" r="5" fill="#b45309"/>
+      <circle cx="46" cy="52" r="5" fill="#d97706"/><circle cx="56" cy="52" r="5" fill="#b45309"/>
       <rect x="88" y="42" width="14" height="16" rx="3" fill="#ef4444"/>
       <path d="M102 46 Q108 46 108 50 Q108 54 102 54" stroke="#ef4444" stroke-width="3" fill="none"/>
     </svg>
 
     <!-- Цыпа -->
     <svg id="tsypa" viewBox="0 0 100 110" onclick="say('Цыпа: Пи-пи-пи!')">
-      <ellipse cx="50" cy="65" rx="32" ry="35" fill="#facc15"/>
-      <circle cx="50" cy="35" r="24" fill="#facc15"/>
+      <ellipse cx="50" cy="65" rx="32" ry="35" fill="#facc15"/><circle cx="50" cy="35" r="24" fill="#facc15"/>
       <path d="M45 12 Q50 2 55 12" stroke="#eab308" stroke-width="4" fill="none"/>
-      <circle cx="42" cy="32" r="4" fill="#000"/>
-      <circle cx="58" cy="32" r="4" fill="#000"/>
+      <circle cx="42" cy="32" r="4" fill="#000"/><circle cx="58" cy="32" r="4" fill="#000"/>
       <polygon points="45,38 55,38 50,47" fill="#f97316"/>
       <path d="M35 98 L30 106 M45 98 L45 106 M65 98 L70 106 M55 98 L55 106" stroke="#f97316" stroke-width="3"/>
     </svg>
 
-    <!-- Персонаж-друг (Лисичка или Тучка) -->
-    <svg id="friend-npc" viewBox="0 0 140 190" style="display:none;"></svg>
+    <!-- Контейнер для других сетевых игроков -->
+    <div id="remote-players"></div>
 
-    <!-- Кеша (векторный, срисован с референса) -->
-    <svg id="kesha" viewBox="0 0 160 210">
-      <circle cx="38" cy="35" r="16" fill="#f97316"/>
-      <circle cx="122" cy="35" r="16" fill="#f97316"/>
-      <rect x="20" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(20 30 120)"/>
-      <rect x="116" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(-20 130 120)"/>
-      <rect x="48" y="155" width="24" height="42" rx="8" fill="#f97316"/>
-      <rect x="88" y="155" width="24" height="42" rx="8" fill="#f97316"/>
-      <path d="M48 190 L72 190 L72 197 L48 197 Z" fill="#451a03"/>
-      <path d="M88 190 L112 190 L112 197 L88 197 Z" fill="#451a03"/>
-      <rect x="44" y="105" width="72" height="60" rx="22" fill="#f97316"/>
-      <g id="kesha-clothes">
-        <path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/>
-        <polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/>
-        <polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>
-      </g>
-      <rect x="22" y="22" width="116" height="92" rx="42" fill="#f97316"/>
-      <rect x="64" y="42" width="8" height="3" rx="1.5" fill="#451a03"/>
-      <rect x="88" y="42" width="8" height="3" rx="1.5" fill="#451a03"/>
-      <circle cx="71" cy="54" r="7" fill="#fff"/>
-      <circle cx="89" cy="54" r="7" fill="#fff"/>
-      <circle cx="72" cy="54" r="4.5" fill="#000"/>
-      <circle cx="88" cy="54" r="4.5" fill="#000"/>
-      <circle cx="70" cy="52" r="1.5" fill="#fff"/>
-      <circle cx="86" cy="52" r="1.5" fill="#fff"/>
-      <rect x="62" y="61" width="36" height="26" rx="12" fill="#171717"/>
-      <path d="M106 76 Q116 86 104 96" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <g id="kesha-hat" style="display:none;"></g>
-    </svg>
+    <!-- Мой игрок -->
+    <div id="my-player" class="player-wrap">
+      <div class="nick-tag" id="my-nick-tag">Игрок</div>
+      <div id="my-avatar" style="width:125px;height:160px;"></div>
+    </div>
   </div>
 
   <!-- Нижняя панель -->
@@ -301,65 +289,75 @@
   </div>
 </div>
 
+<!-- Подключение Firebase Realtime Database -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+
 <script>
+  /* Настройка твоей базы данных Firebase */
+  firebase.initializeApp({
+    databaseURL: "https://firebaseio.com"
+  });
+  const db = firebase.database();
+
+  const myId = 'player_' + Math.random().toString(36).substr(2, 9);
+  let myNick = 'Игрок';
+  let myHero = 'kesha';
+  let currentLoc = 'room';
+  let chatMode = 'global';
+  let keshaBotHistory = [{ sender: 'Кеша', text: 'Привет! Спроси меня про изобретения или пряники!', me: false }];
+
   let stats = { hunger: 80, energy: 85, clean: 90, happy: 95 };
   let outfitIdx = 0, hatIdx = 0, gearScore = 0;
   let voiceEnabled = true;
 
-  /* Генератор звуковых эффектов (Web Audio API — работает без внешних файлов!) */
+  /* Звуки */
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   function playSound(type) {
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    osc.connect(gain); gain.connect(audioCtx.destination);
     const now = audioCtx.currentTime;
-
     if (type === 'pop') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(420, now);
+      osc.type = 'sine'; osc.frequency.setValueAtTime(420, now);
       osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+      gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
       osc.start(now); osc.stop(now + 0.09);
     } else if (type === 'splash') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(300, now);
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(300, now);
       osc.frequency.exponentialRampToValueAtTime(120, now + 0.25);
-      gain.gain.setValueAtTime(0.25, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
       osc.start(now); osc.stop(now + 0.25);
     } else if (type === 'eat') {
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(220, now);
+      osc.type = 'square'; osc.frequency.setValueAtTime(220, now);
       osc.frequency.setValueAtTime(330, now + 0.08);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
       osc.start(now); osc.stop(now + 0.16);
     }
   }
 
-  /* Всплывающий визуальный эффект */
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('btn')) playSound('pop');
+  });
+
   function spawnFX(emoji) {
     const sc = document.getElementById('scene');
+    const mp = document.getElementById('my-player');
     const el = document.createElement('div');
     el.className = 'fx-pop';
     el.textContent = emoji;
-    el.style.left = (parseInt(kesha.style.left || 165) + 50) + 'px';
-    el.style.top = (parseInt(kesha.style.top || 155) - 10) + 'px';
+    el.style.left = (parseInt(mp.style.left || 160) + 45) + 'px';
+    el.style.top = (parseInt(mp.style.top || 155) - 10) + 'px';
     sc.appendChild(el);
     setTimeout(() => el.remove(), 800);
   }
 
-  /* Голос Кеши (озвучка текста) */
   function speakKesha(text) {
     if (!voiceEnabled || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'ru-RU';
-    utter.pitch = 1.45; // высокий весёлый голос медвежонка
-    utter.rate = 1.12;
+    utter.lang = 'ru-RU'; utter.pitch = 1.45; utter.rate = 1.12;
     window.speechSynthesis.speak(utter);
   }
 
@@ -372,11 +370,7 @@
     if (voiceEnabled) speakKesha('Голос включён!');
   }
 
-  /* Звук и анимация на все кнопки */
-  document.addEventListener('click', e => {
-    if (e.target.classList.contains('btn')) playSound('pop');
-  });
-
+  /* Векторные персонажи */
   const outfits = [
     `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/><polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/><polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>`,
     `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#dc2626"/><rect x="76" y="112" width="8" height="42" fill="#fff"/><circle cx="80" cy="125" r="3" fill="#16a34a"/><circle cx="80" cy="140" r="3" fill="#16a34a"/>`,
@@ -389,28 +383,207 @@
     `<ellipse cx="80" cy="24" rx="48" ry="8" fill="#78350f"/><rect x="55" y="6" width="50" height="18" rx="6" fill="#92400e"/>`
   ];
 
-  const foxSVG = `
-    <polygon points="25,45 45,10 60,40" fill="#f43f5e"/>
-    <polygon points="115,45 95,10 80,40" fill="#f43f5e"/>
-    <rect x="45" y="110" width="50" height="55" rx="18" fill="#fef3c7"/>
-    <rect x="44" y="148" width="52" height="16" rx="6" fill="#65a30d"/>
-    <circle cx="70" cy="132" r="6" fill="#f97316"/>
-    <ellipse cx="70" cy="68" rx="46" ry="40" fill="#f43f5e"/>
-    <circle cx="58" cy="62" r="5" fill="#fff"/><circle cx="82" cy="62" r="5" fill="#fff"/>
-    <circle cx="58" cy="62" r="3" fill="#000"/><circle cx="82" cy="62" r="3" fill="#000"/>
-    <ellipse cx="70" cy="76" rx="13" ry="9" fill="#171717"/>
-    <path d="M48 82 Q60 95 72 88" stroke="#fff" stroke-width="4" fill="none"/>
-  `;
+  function getHeroSVG(hero, oIdx = 0, hIdx = 0) {
+    if (hero === 'fox') {
+      return `<svg viewBox="0 0 140 190" width="100%" height="100%">
+        <polygon points="25,45 45,10 60,40" fill="#f43f5e"/><polygon points="115,45 95,10 80,40" fill="#f43f5e"/>
+        <rect x="45" y="110" width="50" height="55" rx="18" fill="#fef3c7"/>
+        <rect x="44" y="148" width="52" height="16" rx="6" fill="#65a30d"/><circle cx="70" cy="132" r="6" fill="#f97316"/>
+        <ellipse cx="70" cy="68" rx="46" ry="40" fill="#f43f5e"/>
+        <circle cx="58" cy="62" r="5" fill="#fff"/><circle cx="82" cy="62" r="5" fill="#fff"/>
+        <circle cx="58" cy="62" r="3" fill="#000"/><circle cx="82" cy="62" r="3" fill="#000"/>
+        <ellipse cx="70" cy="76" rx="13" ry="9" fill="#171717"/>
+        <path d="M48 82 Q60 95 72 88" stroke="#fff" stroke-width="4" fill="none"/>
+      </svg>`;
+    } else if (hero === 'tuchka') {
+      return `<svg viewBox="0 0 140 190" width="100%" height="100%">
+        <circle cx="38" cy="35" r="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="102" cy="35" r="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="42" y="105" width="56" height="60" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="28" y="25" width="84" height="82" rx="35" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="60" cy="56" r="4" fill="#000"/><circle cx="80" cy="56" r="4" fill="#000"/>
+        <ellipse cx="70" cy="70" rx="14" ry="10" fill="#78350f"/>
+      </svg>`;
+    } else {
+      return `<svg viewBox="0 0 160 210" width="100%" height="100%">
+        <circle cx="38" cy="35" r="16" fill="#f97316"/><circle cx="122" cy="35" r="16" fill="#f97316"/>
+        <rect x="20" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(20 30 120)"/>
+        <rect x="116" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(-20 130 120)"/>
+        <rect x="48" y="155" width="24" height="42" rx="8" fill="#f97316"/><rect x="88" y="155" width="24" height="42" rx="8" fill="#f97316"/>
+        <path d="M48 190 L72 190 L72 197 L48 197 Z" fill="#451a03"/><path d="M88 190 L112 190 L112 197 L88 197 Z" fill="#451a03"/>
+        <rect x="44" y="105" width="72" height="60" rx="22" fill="#f97316"/>
+        <g>${outfits[oIdx] || outfits[0]}</g>
+        <rect x="22" y="22" width="116" height="92" rx="42" fill="#f97316"/>
+        <rect x="64" y="42" width="8" height="3" rx="1.5" fill="#451a03"/><rect x="88" y="42" width="8" height="3" rx="1.5" fill="#451a03"/>
+        <circle cx="71" cy="54" r="7" fill="#fff"/><circle cx="89" cy="54" r="7" fill="#fff"/>
+        <circle cx="72" cy="54" r="4.5" fill="#000"/><circle cx="88" cy="54" r="4.5" fill="#000"/>
+        <circle cx="70" cy="52" r="1.5" fill="#fff"/><circle cx="86" cy="52" r="1.5" fill="#fff"/>
+        <rect x="62" y="61" width="36" height="26" rx="12" fill="#171717"/>
+        <path d="M106 76 Q116 86 104 96" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <g>${hats[hIdx] || ''}</g>
+      </svg>`;
+    }
+  }
 
-  const tuchkaSVG = `
-    <circle cx="38" cy="35" r="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-    <circle cx="102" cy="35" r="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-    <rect x="42" y="105" width="56" height="60" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-    <rect x="28" y="25" width="84" height="82" rx="35" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-    <circle cx="60" cy="56" r="4" fill="#000"/><circle cx="80" cy="56" r="4" fill="#000"/>
-    <ellipse cx="70" cy="70" rx="14" ry="10" fill="#78350f"/>
-  `;
+  /* Выбор героя и вход в онлайн */
+  function selectHero(hero, el) {
+    playSound('pop');
+    myHero = hero;
+    document.querySelectorAll('.char-opt').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
 
+  function joinGame() {
+    playSound('pop');
+    const val = document.getElementById('nick-input').value.trim();
+    myNick = val || ('Игрок_' + Math.floor(100 + Math.random() * 900));
+    document.getElementById('my-nick-tag').textContent = myNick;
+    document.getElementById('my-avatar').innerHTML = getHeroSVG(myHero, outfitIdx, hatIdx);
+    document.getElementById('login-screen').style.display = 'none';
+
+    startMultiplayer();
+    changeLocation('room');
+  }
+
+  /* Синхронизация игроков через Firebase */
+  function syncMyState() {
+    const mp = document.getElementById('my-player');
+    db.ref('players/' + myId).set({
+      nick: myNick,
+      hero: myHero,
+      loc: currentLoc,
+      x: parseInt(mp.style.left || 160),
+      y: parseInt(mp.style.top || 155),
+      outfit: outfitIdx,
+      hat: hatIdx,
+      ts: Date.now()
+    });
+  }
+
+  function startMultiplayer() {
+    const myRef = db.ref('players/' + myId);
+    myRef.onDisconnect().remove();
+    syncMyState();
+
+    setInterval(syncMyState, 4000);
+
+    db.ref('players').on('value', snap => {
+      const data = snap.val() || {};
+      const container = document.getElementById('remote-players');
+      container.innerHTML = '';
+      let roomCount = 1;
+      const now = Date.now();
+
+      for (let id in data) {
+        if (id === myId) continue;
+        const p = data[id];
+        if (now - (p.ts || 0) > 25000) continue;
+
+        if (p.loc === currentLoc) {
+          roomCount++;
+          const wrap = document.createElement('div');
+          wrap.className = 'player-wrap';
+          wrap.style.left = (p.x || 100) + 'px';
+          wrap.style.top = (p.y || 150) + 'px';
+          wrap.innerHTML = `<div class="nick-tag">${escapeHTML(p.nick || 'Гость')}</div><div style="width:125px;height:160px;">${getHeroSVG(p.hero, p.outfit, p.hat)}</div>`;
+          container.appendChild(wrap);
+        }
+      }
+      document.getElementById('online-count').textContent = roomCount;
+    });
+
+    db.ref('chat').limitToLast(25).on('value', snap => {
+      if (chatMode !== 'global') return;
+      renderGlobalChat(snap.val() || {});
+    });
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+  }
+
+  function renderGlobalChat(msgs) {
+    const box = document.getElementById('chat-messages');
+    box.innerHTML = '';
+    const keys = Object.keys(msgs);
+    if (keys.length === 0) {
+      box.innerHTML = '<div class="msg other">Пока тихо. Напиши первым в общий чат!</div>';
+      return;
+    }
+    keys.forEach(k => {
+      const m = msgs[k];
+      const div = document.createElement('div');
+      const isMe = m.uid === myId;
+      div.className = 'msg ' + (isMe ? 'me' : 'other');
+      div.innerHTML = `<span class="msg-author">${escapeHTML(m.nick || 'Игрок')}</span>${escapeHTML(m.text || '')}`;
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderKeshaChat() {
+    const box = document.getElementById('chat-messages');
+    box.innerHTML = '';
+    keshaBotHistory.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (m.me ? 'me' : 'other');
+      div.innerHTML = `<span class="msg-author">${escapeHTML(m.sender)}</span>${escapeHTML(m.text)}`;
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function switchChatTab(mode) {
+    playSound('pop');
+    chatMode = mode;
+    document.getElementById('tab-global').classList.toggle('active', mode === 'global');
+    document.getElementById('tab-kesha').classList.toggle('active', mode === 'kesha');
+    if (mode === 'global') {
+      db.ref('chat').limitToLast(25).once('value', snap => renderGlobalChat(snap.val() || {}));
+    } else {
+      renderKeshaChat();
+    }
+  }
+
+  function toggleChat(open) {
+    playSound('pop');
+    document.getElementById('chat-modal').style.display = open ? 'flex' : 'none';
+    if (open) switchChatTab(chatMode);
+  }
+
+  function sendMsg() {
+    const inp = document.getElementById('chat-input');
+    const text = inp.value.trim();
+    if (!text) return;
+    playSound('pop');
+    inp.value = '';
+
+    if (chatMode === 'global') {
+      db.ref('chat').push({
+        uid: myId,
+        nick: myNick,
+        text: text,
+        ts: Date.now()
+      });
+    } else {
+      keshaBotHistory.push({ sender: myNick, text: text, me: true });
+      renderKeshaChat();
+      setTimeout(() => {
+        const low = text.toLowerCase();
+        let reply = 'Ого! А давай из этого сделаем новое изобретение!';
+        if (low.includes('привет')) reply = 'Привет-привет! Как дела? Пойдём изобретать или есть пряники?';
+        else if (low.includes('пряник')) reply = 'Пряники — это лучшее топливо для мозга изобретателя!';
+        else if (low.includes('тучк')) reply = 'Тучка мой лучший друг! Он всё время про природу думает, а я про технику.';
+        else if (low.includes('лисичк')) reply = 'Лисичка супер! Она всегда нас вкусняшками угощает.';
+        else if (low.includes('цып')) reply = 'Цыпа — мой верный помощник, правда, иногда путается под ногами!';
+        keshaBotHistory.push({ sender: 'Кеша', text: reply, me: false });
+        if (chatMode === 'kesha') renderKeshaChat();
+        speakKesha(reply);
+      }, 350);
+    }
+  }
+
+  /* Игровая логика и локации */
   function updateUI() {
     for (let k in stats) {
       stats[k] = Math.max(0, Math.min(100, stats[k]));
@@ -429,6 +602,7 @@
 
   function changeLocation(loc) {
     playSound('pop');
+    currentLoc = loc;
     const scene = document.getElementById('scene');
     scene.className = 'bg-' + loc;
     document.getElementById('bed').style.display = loc === 'room' ? 'block' : 'none';
@@ -437,51 +611,43 @@
     document.getElementById('table-set-svg').style.display = loc === 'kitchen' ? 'block' : 'none';
     document.getElementById('tsypa').style.display = loc === 'room' ? 'block' : 'none';
     
-    const friend = document.getElementById('friend-npc');
     const act = document.getElementById('context-actions');
-    friend.style.display = 'none';
-
     if (loc === 'room') {
-      act.innerHTML = `<button class="btn" onclick="sleepKesha()">💤 Поспать</button><button class="btn" onclick="say('Цыпа, смотри какой гаечный ключ!')">🐥 Поиграть с Цыпой</button>`;
+      act.innerHTML = `<button class="btn" onclick="sleepKesha()">💤 Поспать</button><button class="btn" onclick="say('Цыпа, привет!')">🐥 Поиграть с Цыпой</button>`;
       say('Мы дома! Нажми на кровать, чтобы поспать!');
     } else if (loc === 'kitchen') {
       act.innerHTML = `<button class="btn" onclick="feed(20, 'Ммм, вкусный пряник!')">🍪 Дать пряник</button><button class="btn" onclick="feed(15, 'Компот супер!')">🥤 Напоить</button>`;
       say('Ура, кухня! Нажми на холодильник или стол!');
     } else if (loc === 'bath') {
       act.innerHTML = `<button class="btn" onclick="splashBath()">💦 Помыть в ванне</button>`;
-      say('Перетащи меня в ванну или нажми на неё!');
+      say('Перетащи героя в ванну или нажми на неё!');
     } else if (loc === 'school') {
-      friend.innerHTML = foxSVG; friend.style.display = 'block';
-      act.innerHTML = `<button class="btn" onclick="eatLunchbox()">🍱 Съесть ланч-бокс</button><button class="btn" onclick="say('Лисичка: Кеша, готов к уроку?')">🦊 Болтать с Лисичкой</button>`;
-      say('Мы в школе! Привет, Лисичка!');
+      act.innerHTML = `<button class="btn" onclick="eatLunchbox()">🍱 Съесть ланч-бокс</button>`;
+      say('Мы в школе! Ждём друзей на перемене!');
     } else if (loc === 'canteen') {
-      friend.innerHTML = tuchkaSVG; friend.style.display = 'block';
-      act.innerHTML = `<button class="btn" onclick="feed(25, 'Школьный обед с Тучкой!')">🍲 Пообедать</button>`;
+      act.innerHTML = `<button class="btn" onclick="feed(25, 'Школьный обед — объедение!')">🍲 Пообедать</button>`;
       say('В столовой сегодня вкусная каша!');
     } else if (loc === 'park') {
       act.innerHTML = `<button class="btn" onclick="playPark()">🛝 Кататься с горки</button>`;
       say('Свежий воздух в парке!');
     } else if (loc === 'fox') {
-      friend.innerHTML = foxSVG; friend.style.display = 'block';
-      act.innerHTML = `<button class="btn" onclick="feed(20, 'У Лисички всегда вкусно!')">🥧 Угоститься у Лисички</button>`;
+      act.innerHTML = `<button class="btn" onclick="feed(20, 'У Лисички всегда вкусно!')">🥧 Угоститься пирогом</button>`;
       say('В гостях у Лисички!');
     } else if (loc === 'tuchka') {
-      friend.innerHTML = tuchkaSVG; friend.style.display = 'block';
-      act.innerHTML = `<button class="btn" onclick="playPark()">🌿 Искать шишки с Тучкой</button>`;
-      say('Тучка, привет! Что нового?');
+      act.innerHTML = `<button class="btn" onclick="playPark()">🌿 Искать шишки</button>`;
+      say('В гостях у Тучки!');
     }
+    syncMyState();
   }
 
   function feed(val, msg) { playSound('eat'); spawnFX('🍪'); stats.hunger += val; stats.happy += 5; say(msg); updateUI(); }
   function eatLunchbox() { feed(18, 'Ланч-бокс на перемене — объедение!'); }
   function sleepKesha() {
-    playSound('pop');
-    spawnFX('💤');
-    stats.energy += 30;
-    kesha.style.left = '35px';
-    kesha.style.top = '185px';
+    playSound('pop'); spawnFX('💤'); stats.energy += 30;
+    const mp = document.getElementById('my-player');
+    mp.style.left = '35px'; mp.style.top = '175px';
     say('Хр-р-р... Выспался на мягкой подушке!');
-    updateUI();
+    updateUI(); syncMyState();
   }
   function playPark() { spawnFX('⭐'); stats.happy += 15; stats.energy -= 10; say('Уи-и-и! Вот это веселье!'); updateUI(); }
   function useTool() { spawnFX('⚙️'); stats.happy += 12; say('Вжик-вжик! Собираю новый мега-прибор!'); updateUI(); }
@@ -490,130 +656,85 @@
   function splashBath() {
     if (Date.now() - lastSplash < 900) return;
     lastSplash = Date.now();
-    playSound('splash');
-    spawnFX('🫧');
+    playSound('splash'); spawnFX('🫧');
     document.getElementById('bath-water').style.display = 'block';
-    kesha.style.left = '225px';
-    kesha.style.top = '185px';
+    const mp = document.getElementById('my-player');
+    mp.style.left = '220px'; mp.style.top = '175px';
     stats.clean = 100; stats.happy += 10;
     say('Бултых! Ой, тёплая водичка и пузыри, класс!');
-    updateUI();
+    updateUI(); syncMyState();
   }
 
   function changeClothes() {
     spawnFX('✨');
     outfitIdx = (outfitIdx + 1) % outfits.length;
-    document.getElementById('kesha-clothes').innerHTML = outfits[outfitIdx];
-    say('Оцени мой новый прикид!');
+    document.getElementById('my-avatar').innerHTML = getHeroSVG(myHero, outfitIdx, hatIdx);
+    say('Оцени мой новый прикид!'); syncMyState();
   }
 
   function changeHat() {
     spawnFX('🎩');
     hatIdx = (hatIdx + 1) % hats.length;
-    const h = document.getElementById('kesha-hat');
-    h.innerHTML = hats[hatIdx];
-    h.style.display = hatIdx === 0 ? 'none' : 'block';
-    say('Как тебе головной убор?');
-  }
-
-  /* Чат с Кешей */
-  function toggleChat(open) {
-    playSound('pop');
-    document.getElementById('chat-modal').style.display = open ? 'flex' : 'none';
-  }
-
-  function sendMsg() {
-    const inp = document.getElementById('chat-input');
-    const text = inp.value.trim();
-    if (!text) return;
-    playSound('pop');
-    addChatMsg(text, 'user');
-    inp.value = '';
-
-    setTimeout(() => {
-      const low = text.toLowerCase();
-      let reply = 'Ого! А давай из этого сделаем новое изобретение!';
-      if (low.includes('привет')) reply = 'Привет-привет! Как дела? Пойдём изобретать или есть пряники?';
-      else if (low.includes('пряник')) reply = 'Пряники — это лучшее топливо для мозга изобретателя!';
-      else if (low.includes('тучк')) reply = 'Тучка мой лучший друг! Он всё время про природу думает, а я про технику.';
-      else if (low.includes('лисичк')) reply = 'Лисичка супер! Она всегда нас вкусняшками угощает.';
-      else if (low.includes('цып')) reply = 'Цыпа — мой верный помощник, правда, иногда путается под ногами!';
-      else if (low.includes('ванн') || low.includes('мыт')) reply = 'Перетащи меня в ванную — я с удовольствием поплюхаюсь!';
-      addChatMsg(reply, 'kesha');
-      speakKesha(reply);
-    }, 350);
-  }
-
-  function addChatMsg(txt, cls) {
-    const box = document.getElementById('chat-messages');
-    const div = document.createElement('div');
-    div.className = 'msg ' + cls;
-    div.textContent = txt;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
+    document.getElementById('my-avatar').innerHTML = getHeroSVG(myHero, outfitIdx, hatIdx);
+    say('Как тебе головной убор?'); syncMyState();
   }
 
   /* Телефон с мини-игрой */
   let gearTimer;
   function openPhone() {
     document.getElementById('phone-modal').style.display = 'flex';
-    gearScore = 0;
-    document.getElementById('gear-score').textContent = 0;
-    spawnGear();
-    gearTimer = setInterval(spawnGear, 1100);
+    gearScore = 0; document.getElementById('gear-score').textContent = 0;
+    spawnGear(); gearTimer = setInterval(spawnGear, 1100);
   }
-
   function closePhone() {
-    playSound('pop');
-    document.getElementById('phone-modal').style.display = 'none';
-    clearInterval(gearTimer);
+    playSound('pop'); document.getElementById('phone-modal').style.display = 'none'; clearInterval(gearTimer);
   }
-
   function spawnGear() {
     const area = document.getElementById('gear-area');
     const g = document.createElement('div');
-    g.className = 'gear-target';
-    g.textContent = '⚙️';
+    g.className = 'gear-target'; g.textContent = '⚙️';
     g.style.left = Math.random() * (area.clientWidth - 40) + 'px';
     g.style.top = Math.random() * (area.clientHeight - 40) + 'px';
     g.onclick = () => {
-      playSound('pop');
-      gearScore++;
+      playSound('pop'); gearScore++;
       document.getElementById('gear-score').textContent = gearScore;
-      stats.happy += 2; updateUI();
-      g.remove();
+      stats.happy += 2; updateUI(); g.remove();
     };
     area.appendChild(g);
     setTimeout(() => { if (g.parentNode) g.remove(); }, 1500);
   }
 
-  /* Перетаскивание Кеши пальцем и мышкой */
-  const kesha = document.getElementById('kesha');
+  /* Перетаскивание своего героя пальцем */
+  const myPlayer = document.getElementById('my-player');
   const scene = document.getElementById('scene');
-  let dragging = false, offsetX = 0, offsetY = 0;
+  let dragging = false, offsetX = 0, offsetY = 0, lastSync = 0;
 
-  kesha.addEventListener('pointerdown', e => {
+  myPlayer.addEventListener('pointerdown', e => {
     dragging = true;
-    const rect = kesha.getBoundingClientRect();
+    const rect = myPlayer.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
     offsetY = e.clientY - rect.top;
-    kesha.setPointerCapture(e.pointerId);
+    myPlayer.setPointerCapture(e.pointerId);
   });
 
-  kesha.addEventListener('pointermove', e => {
+  myPlayer.addEventListener('pointermove', e => {
     if (!dragging) return;
     const sRect = scene.getBoundingClientRect();
     let x = e.clientX - sRect.left - offsetX;
     let y = e.clientY - sRect.top - offsetY;
-    x = Math.max(0, Math.min(sRect.width - kesha.clientWidth, x));
-    y = Math.max(0, Math.min(sRect.height - kesha.clientHeight, y));
-    kesha.style.left = x + 'px';
-    kesha.style.top = y + 'px';
+    x = Math.max(0, Math.min(sRect.width - myPlayer.clientWidth, x));
+    y = Math.max(0, Math.min(sRect.height - myPlayer.clientHeight, y));
+    myPlayer.style.left = x + 'px';
+    myPlayer.style.top = y + 'px';
 
-    // Проверка попадания в ванну
+    if (Date.now() - lastSync > 120) {
+      lastSync = Date.now();
+      syncMyState();
+    }
+
     const tub = document.getElementById('bathtub-svg');
     if (tub.style.display !== 'none') {
-      const kRect = kesha.getBoundingClientRect();
+      const kRect = myPlayer.getBoundingClientRect();
       const tRect = tub.getBoundingClientRect();
       if (kRect.right > tRect.left && kRect.left < tRect.right && kRect.bottom > tRect.top && kRect.top < tRect.bottom) {
         splashBath();
@@ -621,9 +742,10 @@
     }
   });
 
-  kesha.addEventListener('pointerup', () => dragging = false);
-
-  changeLocation('room');
+  myPlayer.addEventListener('pointerup', () => {
+    dragging = false;
+    syncMyState();
+  });
 </script>
 </body>
 </html>
