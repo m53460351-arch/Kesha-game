@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -53,7 +53,7 @@
   #online-btn { position: absolute; top: 56px; right: 12px; background: linear-gradient(180deg, #f59e0b, #d97706); color: #fff; border: none; border-bottom: 3px solid #92400e; border-radius: 20px; padding: 7px 12px; font-weight: bold; font-size: 12px; cursor: pointer; z-index: 25; }
   #open-chat-btn { position: absolute; top: 94px; right: 12px; background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; border: none; border-bottom: 3px solid #1e3a8a; border-radius: 20px; padding: 7px 12px; font-weight: bold; font-size: 12px; cursor: pointer; z-index: 25; }
 
-  /* Окошко входа в Онлайн (появляется только по кнопке Онлайн) */
+  /* Окошко входа в Онлайн */
   #online-modal { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 90; display: none; align-items: center; justify-content: center; padding: 20px; }
   .login-card { background: #fff; padding: 20px; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); width: 100%; max-width: 320px; text-align: center; position: relative; }
   .login-card h3 { margin: 0 0 10px 0; color: #1e293b; font-size: 18px; }
@@ -131,7 +131,7 @@
     <button id="online-btn" onclick="openOnlineModal()">🌐 Онлайн</button>
     <button id="open-chat-btn" onclick="toggleChat(true)">💬 Чат</button>
 
-    <!-- Модалка входа в Онлайн (открывается по кнопке Онлайн в углу) -->
+    <!-- Модалка входа в Онлайн -->
     <div id="online-modal">
       <div class="login-card">
         <button class="close-modal-x" onclick="closeOnlineModal()">✕</button>
@@ -271,7 +271,8 @@
 </div>
 
 <script>
-  const DB_URL = "https://firebaseio.com";
+  const DB_PROJECT = "kesha-game-default-rtdb";
+  const DB_URL = "https://" + DB_PROJECT + ".firebaseio.com";
   const myId = 'p_' + Math.random().toString(36).substr(2, 9);
   let isOnline = false;
   let myNick = 'Кеша';
@@ -444,7 +445,7 @@
   function syncMyState() {
     if (!isOnline) return;
     const mp = document.getElementById('my-player');
-    fetch(`${DB_URL}/players/${myId}.json`, {
+    fetch(DB_URL + "/players/" + myId + ".json", {
       method: 'PUT',
       body: JSON.stringify({
         nick: myNick,
@@ -461,7 +462,7 @@
 
   function pollOnlineData() {
     if (!isOnline) return;
-    fetch(`${DB_URL}/players.json`).then(r => r.json()).then(data => {
+    fetch(DB_URL + "/players.json").then(r => r.json()).then(data => {
       data = data || {};
       const container = document.getElementById('remote-players');
       container.innerHTML = '';
@@ -487,7 +488,7 @@
     }).catch(() => {});
 
     if (chatMode === 'global') {
-      fetch(`${DB_URL}/chat.json`).then(r => r.json()).then(data => {
+      fetch(DB_URL + "/chat.json").then(r => r.json()).then(data => {
         renderGlobalChat(data || {});
       }).catch(() => {});
     }
@@ -563,7 +564,7 @@
         openOnlineModal();
         return;
       }
-      fetch(`${DB_URL}/chat.json`, {
+      fetch(DB_URL + "/chat.json", {
         method: 'POST',
         body: JSON.stringify({ uid: myId, nick: myNick, text: text, ts: Date.now() })
       }).then(() => pollOnlineData()).catch(() => {});
