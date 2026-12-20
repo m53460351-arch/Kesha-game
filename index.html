@@ -34,10 +34,8 @@
   #bathtub-svg{right:10px;bottom:24px;width:180px;height:120px}
   #fridge-svg{left:10px;bottom:32px;width:100px;height:175px}
   #table-set-svg{right:10px;bottom:24px;width:160px;height:110px}
-  /* Цыпа и Цыпуша стоят ровно на полу */
   #tsypa{right:75px;bottom:14px;width:54px;height:64px;z-index:12}
   #tsypusha{right:16px;bottom:14px;width:54px;height:64px;z-index:12}
-  /* Пасхалки-мемы */
   .easter{position:absolute;font-size:22px;cursor:pointer;z-index:14;opacity:.85;transition:transform .15s}
   .easter:active{transform:scale(1.4) rotate(15deg)}
   #voice-toggle-btn,#online-btn,#open-chat-btn{position:absolute;color:#fff;border:none;border-radius:18px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer;z-index:25}
@@ -45,10 +43,10 @@
   #online-btn{top:52px;right:10px;background:#f59e0b;border-bottom:3px solid #92400e}
   #open-chat-btn{top:88px;right:10px;background:#3b82f6;border-bottom:3px solid #1e3a8a}
   #online-modal{position:absolute;inset:0;background:rgba(15,23,42,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
-  .login-card{background:#fff;padding:18px;border-radius:20px;width:100%;max-width:330px;text-align:center;position:relative}
-  .login-card input{width:100%;padding:9px 12px;border-radius:12px;border:2px solid #cbd5e1;font-size:14px;font-weight:700;margin-bottom:10px;text-align:center;user-select:text;-webkit-user-select:text}
-  .char-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
-  .char-opt{border:2px solid #e2e8f0;border-radius:12px;padding:8px;cursor:pointer;font-weight:700;font-size:12px;background:#f8fafc}
+  .login-card{background:#fff;padding:18px;border-radius:20px;width:100%;max-width:340px;text-align:center;position:relative}
+  .login-card input{width:100%;padding:9px 12px;border-radius:12px;border:2px solid #cbd5e1;font-size:14px;font-weight:700;margin-bottom:9px;text-align:center;user-select:text;-webkit-user-select:text}
+  .char-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+  .char-opt{border:2px solid #e2e8f0;border-radius:12px;padding:8px 4px;cursor:pointer;font-weight:700;font-size:12px;background:#f8fafc}
   .char-opt.selected{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
   .start-btn{width:100%;padding:11px;border:none;border-bottom:3px solid #1e3a8a;border-radius:14px;background:#2563eb;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
   .close-modal-x{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;border:none;width:26px;height:26px;border-radius:50%;font-weight:700;cursor:pointer}
@@ -93,12 +91,11 @@
     <button id="online-btn" onclick="openOnlineModal()">🌐 Онлайн</button>
     <button id="open-chat-btn" onclick="toggleChat(true)">💬 Чат</button>
 
-    <!-- Пасхалки-мемы -->
     <div class="easter" style="top:130px;left:18px" onclick="triggerMeme(0)">⚙️</div>
     <div class="easter" style="top:135px;right:18px" onclick="triggerMeme(1)">🍪</div>
     <div class="easter" style="bottom:145px;left:15px" onclick="triggerMeme(2)">🛸</div>
 
-    <!-- Вход в Онлайн с секретным кодом (как в СБА) -->
+    <!-- Вход в Онлайн с секретным кодом и 6 героями -->
     <div id="online-modal">
       <div class="login-card">
         <button class="close-modal-x" onclick="closeOnlineModal()">✕</button>
@@ -110,6 +107,8 @@
           <div class="char-opt" onclick="selectHero('fox',this)">🦊 Лисичка</div>
           <div class="char-opt" onclick="selectHero('tuchka',this)">🐻‍❄️ Тучка</div>
           <div class="char-opt" onclick="selectHero('sanya',this)">🦝 Саня</div>
+          <div class="char-opt" onclick="selectHero('tsypa',this)">🐥 Цыпа</div>
+          <div class="char-opt" onclick="selectHero('tsypusha',this)">🩷 Цыпуша</div>
         </div>
         <button class="start-btn" onclick="joinOnline()">🚀 Войти в комнату</button>
       </div>
@@ -173,7 +172,7 @@
       <circle cx="50" cy="52" r="6" fill="#d97706"/><rect x="88" y="42" width="14" height="16" rx="3" fill="#ef4444"/>
     </svg>
 
-    <!-- Цыпа (жёлтый) на полу -->
+    <!-- Цыпа на полу -->
     <svg id="tsypa" class="prop" viewBox="0 0 100 110" onclick="say('Цыпа: Пи-пи-пи!')">
       <ellipse cx="50" cy="65" rx="32" ry="34" fill="#facc15"/><circle cx="50" cy="35" r="24" fill="#facc15"/>
       <path d="M45 12 Q50 2 55 12" stroke="#eab308" stroke-width="4" fill="none"/>
@@ -182,7 +181,7 @@
       <path d="M36 98 L32 108 M44 98 L44 108 M64 98 L68 108 M56 98 L56 108" stroke="#f97316" stroke-width="3"/>
     </svg>
 
-    <!-- Цыпуша (розовенькая с бантиком) на полу -->
+    <!-- Цыпуша на полу -->
     <svg id="tsypusha" class="prop" viewBox="0 0 100 110" onclick="say('Цыпуша: Пи-пи! Привет, Кеша!')">
       <ellipse cx="50" cy="65" rx="31" ry="33" fill="#f472b6"/><circle cx="50" cy="35" r="23" fill="#f472b6"/>
       <polygon points="40,12 50,18 40,22" fill="#ec4899"/><polygon points="60,12 50,18 60,22" fill="#ec4899"/><circle cx="50" cy="17" r="4" fill="#fbcfe8"/>
@@ -222,7 +221,7 @@
 </div>
 
 <script>
-  const DB_URL="https://firebaseio.com";
+  const DB_URL=["https://","kesha-game-default-rtdb",".firebaseio.com"].join("");
   const myId='p_'+Math.random().toString(36).substr(2,8);
   let isOnline=false,myNick='Кеша',myHero='kesha',roomCode='GLOBAL',currentLoc='room',chatMode='kesha';
   let keshaBotHistory=[{sender:'Кеша',text:'Привет! Спроси про изобретения, Саню или Цыпушу!',me:false}];
@@ -270,7 +269,6 @@
     b.style.background=voiceEnabled?'#10b981':'#64748b';
   }
 
-  /* 6 костюмов для Кеши */
   const outfits=[
     `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/><polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/><polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>`,
     `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#dc2626"/><rect x="76" y="112" width="8" height="42" fill="#fff"/><circle cx="80" cy="125" r="3" fill="#16a34a"/>`,
@@ -280,7 +278,6 @@
     `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#a855f7"/><circle cx="65" cy="130" r="6" fill="#facc15"/><circle cx="95" cy="130" r="6" fill="#facc15"/>`
   ];
 
-  /* 5 головных уборов */
   const hats=[
     ``,
     `<polygon points="50,25 110,25 80,-5" fill="#dc2626"/><rect x="46" y="20" width="68" height="8" rx="4" fill="#fff"/><circle cx="80" cy="-5" r="7" fill="#fff"/>`,
@@ -320,6 +317,22 @@
         <rect x="34" y="46" width="72" height="24" rx="12" fill="#1e293b"/>
         <circle cx="56" cy="58" r="5" fill="#fff"/><circle cx="84" cy="58" r="5" fill="#fff"/><circle cx="56" cy="58" r="3" fill="#000"/><circle cx="84" cy="58" r="3" fill="#000"/>
         <ellipse cx="70" cy="74" rx="10" ry="7" fill="#000"/><path d="M56 84 Q70 94 84 84" stroke="#fff" stroke-width="3" fill="none"/>
+      </svg>`;
+    }else if(hero==='tsypa'){
+      return `<svg viewBox="0 0 100 120" width="100%" height="100%">
+        <ellipse cx="50" cy="78" rx="30" ry="32" fill="#facc15"/><circle cx="50" cy="48" r="23" fill="#facc15"/>
+        <path d="M45 25 Q50 15 55 25" stroke="#eab308" stroke-width="4" fill="none"/>
+        <circle cx="42" cy="45" r="4" fill="#000"/><circle cx="58" cy="45" r="4" fill="#000"/>
+        <polygon points="45,51 55,51 50,60" fill="#f97316"/>
+        <path d="M36 108 L32 118 M44 108 L44 118 M64 108 L68 118 M56 108 L56 118" stroke="#f97316" stroke-width="3"/>
+      </svg>`;
+    }else if(hero==='tsypusha'){
+      return `<svg viewBox="0 0 100 120" width="100%" height="100%">
+        <ellipse cx="50" cy="78" rx="30" ry="32" fill="#f472b6"/><circle cx="50" cy="48" r="23" fill="#f472b6"/>
+        <polygon points="40,24 50,30 40,34" fill="#ec4899"/><polygon points="60,24 50,30 60,34" fill="#ec4899"/><circle cx="50" cy="29" r="4" fill="#fbcfe8"/>
+        <circle cx="42" cy="46" r="4" fill="#000"/><circle cx="58" cy="46" r="4" fill="#000"/>
+        <polygon points="45,52 55,52 50,60" fill="#fb923c"/>
+        <path d="M36 108 L32 118 M44 108 L44 118 M64 108 L68 118 M56 108 L56 118" stroke="#fb923c" stroke-width="3"/>
       </svg>`;
     }else{
       return `<svg viewBox="0 0 160 210" width="100%" height="100%">
