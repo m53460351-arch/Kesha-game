@@ -25,6 +25,7 @@
   #speech{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff;padding:7px 14px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:13px;font-weight:700;color:#1e293b;z-index:20;max-width:90%;text-align:center;pointer-events:none}
   .player-wrap{position:absolute;width:125px;height:180px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
   #my-player{left:165px;top:165px;cursor:grab;z-index:16;pointer-events:auto;touch-action:none}
+  #npc-host{position:absolute;right:25px;bottom:35px;width:120px;height:155px;z-index:14;cursor:pointer;display:none}
   .nick-tag{background:rgba(15,23,42,.8);color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-bottom:2px;display:none}
   .online-active .nick-tag{display:block}
   #my-player .nick-tag{background:#2563eb}
@@ -111,14 +112,13 @@
   <div id="scene" class="bg-room">
     <div id="speech">Привет! Я Кеша! Потаскай меня пальцем!</div>
     <button id="voice-toggle-btn" onclick="toggleVoice()">🔊 Голос: ВКЛ</button>
-    <div id="upd-sign" onclick="say('Скоро обновление! Новые карты, друзья и секретные изобретения!')">🚧 <b>Скоро обновление!</b> ✨</div>
+    <div id="upd-sign" onclick="say('Скоро обновление! Новые карты и секретные изобретения!')">🚧 <b>Скоро обновление!</b> ✨</div>
     <button id="online-btn" onclick="openOnlineModal()">🌐 Онлайн</button>
     <button id="open-chat-btn" onclick="toggleChat(true)">💬 ИИ-Чат</button>
     <div class="easter" style="top:130px;left:18px" onclick="triggerMeme(0)">⚙️</div>
     <div class="easter" style="top:135px;right:18px" onclick="triggerMeme(1)">🍪</div>
     <div class="easter" style="bottom:145px;left:15px" onclick="triggerMeme(2)">🛸</div>
 
-    <!-- Декор из Ремонта -->
     <svg id="dec-tree" class="decor-item" viewBox="0 0 120 160" onclick="say('Ёлочка сверкает!')">
       <rect x="52" y="130" width="16" height="22" fill="#78350f"/>
       <polygon points="60,12 20,65 100,65" fill="#16a34a"/><polygon points="60,42 14,100 106,100" fill="#15803d"/><polygon points="60,74 10,134 110,134" fill="#166534"/>
@@ -128,7 +128,6 @@
     <svg id="dec-rug" class="decor-item" viewBox="0 0 160 50"><ellipse cx="80" cy="25" rx="74" ry="20" fill="#f43f5e" stroke="#facc15" stroke-width="4"/></svg>
     <svg id="dec-pic" class="decor-item" viewBox="0 0 80 65"><rect x="4" y="4" width="72" height="57" rx="6" fill="#38bdf8" stroke="#92400e" stroke-width="5"/><polygon points="40,14 30,36 50,36" fill="#ef4444"/><rect x="34" y="36" width="12" height="12" fill="#fff"/></svg>
     <svg id="dec-lamp" class="decor-item" viewBox="0 0 50 120" onclick="say('Уютный свет!')"><rect x="22" y="40" width="6" height="72" fill="#78350f"/><rect x="12" y="110" width="26" height="6" rx="3" fill="#78350f"/><polygon points="10,42 40,42 32,12 18,12" fill="#facc15"/></svg>
-    <!-- Окно Онлайн с выбором карты -->
     <div id="online-modal" class="modal-bg">
       <div class="login-card">
         <button class="close-modal-x" onclick="closeOnlineModal()">✕</button>
@@ -169,7 +168,6 @@
       </div>
     </div>
 
-    <!-- Окно Ремонта -->
     <div id="repair-modal" class="modal-bg">
       <div class="login-card">
         <button class="close-modal-x" onclick="closeRepair()">✕</button>
@@ -183,7 +181,6 @@
       </div>
     </div>
 
-    <!-- ИИ-Чат со всеми персонажами -->
     <div id="chat-modal">
       <div class="chat-header">
         <div class="chat-tabs">
@@ -201,7 +198,6 @@
       </div>
     </div>
 
-    <!-- Телефон с 4 мини-играми -->
     <div id="phone-modal">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <span>📱 Очки: <b id="phone-score">0</b></span>
@@ -216,7 +212,6 @@
       <div id="phone-screen"></div>
     </div>
 
-    <!-- Предметы и Птенцы -->
     <svg id="bed" class="prop" viewBox="0 0 210 135" onclick="sleepKesha()">
       <rect x="14" y="95" width="12" height="32" rx="4" fill="#78350f"/><rect x="184" y="95" width="12" height="32" rx="4" fill="#78350f"/>
       <path d="M12 28 Q12 16 24 16 L40 16 L40 98 L12 98 Z" fill="#92400e"/><path d="M174 54 Q174 44 184 44 L198 44 L198 98 L174 98 Z" fill="#92400e"/>
@@ -246,6 +241,7 @@
       <circle cx="42" cy="33" r="4" fill="#000"/><circle cx="58" cy="33" r="4" fill="#000"/><polygon points="45,39 55,39 50,47" fill="#fb923c"/>
     </svg>
 
+    <div id="npc-host"></div>
     <div id="remote-players"></div>
     <div id="my-player" class="player-wrap">
       <div class="nick-tag" id="my-nick-tag">Кеша</div>
@@ -278,40 +274,50 @@
 </div>
 
 <script>
-const DB_URL=["https://","kesha-game-default-rtdb",".firebaseio.com"].join("");
 const AI_URL=["https://","text.pollinations.ai","/"].join("");
 const SVG_NS=["http://","www.w3.org","/2000/svg"].join("");
-const myId='p_'+Math.random().toString(36).substr(2,8);
-let isOnline=false,myNick='Кеша',myHero='kesha',roomCode='GLOBAL',currentLoc='room',chatNpc='kesha';
+let myNick='Кеша',myHero='kesha',currentLoc='room',chatNpc='kesha';
 let roomMode='create',usePass=false,generatedCode='1234',voiceEnabled=true;
 let stats={hunger:80,energy:85,clean:90,happy:95},outfitIdx=0,hatIdx=0,phoneScore=0,gameTimer=null;
 let decorState={tree:false,rug:false,pic:false,lamp:false};
 let chatLogs={
-  kesha:[{s:'Кеша',t:'Привет! Спроси меня о чём угодно, я отвечу по-настоящему!',me:false}],
-  fox:[{s:'Лисичка',t:'Приветик! Хочешь узнать рецепт малинового пирога?',me:false}],
-  tuchka:[{s:'Тучка',t:'Здравствуй, друг! Поговорим о природе и звёздах?',me:false}],
-  sanya:[{s:'Саня',t:'Йоу! Придумаем крутой розыгрыш или игру?',me:false}]
+  kesha:[{s:'Кеша',t:'Привет! Спроси меня о чём угодно!',me:false}],
+  fox:[{s:'Лисичка',t:'Приветик! Хочешь малинового пирога?',me:false}],
+  tuchka:[{s:'Тучка',t:'Здравствуй, друг! Поговорим о природе?',me:false}],
+  sanya:[{s:'Саня',t:'Йоу! Придумаем крутой розыгрыш?',me:false}]
 };
 
 const mp=document.getElementById('my-player'),sc=document.getElementById('scene');
 let drag=false,dx=0,dy=0;
-mp.addEventListener('touchstart',e=>{drag=true;mp.style.transition='none';const p=e.touches[0];dx=p.clientX-mp.offsetLeft;dy=p.clientY-mp.offsetTop;},{passive:true});
-sc.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();const p=e.touches[0];mp.style.left=Math.max(0,Math.min(sc.clientWidth-mp.offsetWidth,p.clientX-dx))+'px';mp.style.top=Math.max(40,Math.min(sc.clientHeight-mp.offsetHeight,p.clientY-dy))+'px';},{passive:false});
+mp.addEventListener('touchstart',e=>{
+  drag=true;mp.style.transition='none';
+  const p=e.touches[0];dx=p.clientX-mp.offsetLeft;dy=p.clientY-mp.offsetTop;
+},{passive:true});
+sc.addEventListener('touchmove',e=>{
+  if(!drag)return;e.preventDefault();
+  const p=e.touches[0];
+  mp.style.left=Math.max(0,Math.min(sc.clientWidth-mp.offsetWidth,p.clientX-dx))+'px';
+  mp.style.top=Math.max(40,Math.min(sc.clientHeight-mp.offsetHeight,p.clientY-dy))+'px';
+},{passive:false});
 sc.addEventListener('touchend',()=>{drag=false;mp.style.transition='left .3s,top .3s';});
 
 setInterval(()=>{
   if(currentLoc!=='park'&&currentLoc!=='room')return;
   const f=document.createElement('div');f.textContent='❄️';
-  f.style.cssText=`position:absolute;top:-20px;left:${Math.random()*95}%;font-size:${12+Math.random()*12}px;pointer-events:none;z-index:15;transition:top 4s linear,opacity 4s`;
-  sc.appendChild(f);setTimeout(()=>{f.style.top='105%';f.style.opacity='0';},50);setTimeout(()=>f.remove(),4100);
+  f.style.position='absolute';f.style.top='-20px';f.style.left=Math.random()*95+'%';
+  f.style.fontSize=(12+Math.random()*12)+'px';f.style.pointerEvents='none';f.style.zIndex='15';
+  f.style.transition='top 4s linear,opacity 4s';
+  sc.appendChild(f);
+  setTimeout(()=>{f.style.top='105%';f.style.opacity='0';},50);
+  setTimeout(()=>f.remove(),4100);
 },900);
 
 function startRepeatVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){const t=prompt('Напиши, что повторить за тобой:');if(t)say(t);return;}
+  if(!SR){const t=prompt('Напиши, что повторить:');if(t)say(t);return;}
   const r=new SR();r.lang='ru-RU';say('Говори, я слушаю!');
   r.onresult=e=>{say(e.results[0][0].transcript);spawnFX('🗣️');};
-  r.onerror=()=>{const t=prompt('Не расслышал! Напиши фразу:');if(t)say(t);};
+  r.onerror=()=>{const t=prompt('Напиши фразу:');if(t)say(t);};
   r.start();
 }
 
@@ -323,9 +329,25 @@ function say(txt){
     try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ru-RU';u.pitch=1.45;u.rate=1.12;window.speechSynthesis.speak(u);}catch(e){}
   }
 }
-function toggleVoice(){voiceEnabled=!voiceEnabled;const b=document.getElementById('voice-toggle-btn');b.textContent=voiceEnabled?'🔊 Голос: ВКЛ':'🔇 Голос: ВЫКЛ';b.style.background=voiceEnabled?'#10b981':'#64748b';}
-function spawnFX(em){const el=document.createElement('div');el.className='fx-pop';el.textContent=em;el.style.left=(parseInt(mp.style.left||165)+40)+'px';el.style.top=(parseInt(mp.style.top||165)-10)+'px';sc.appendChild(el);setTimeout(()=>el.remove(),800);}
-function updateStats(){['hunger','energy','clean','happy'].forEach(k=>{stats[k]=Math.max(0,Math.min(100,stats[k]));document.getElementById('v-'+k).textContent=stats[k];document.getElementById('b-'+k).style.width=stats[k]+'%';});}
+function toggleVoice(){
+  voiceEnabled=!voiceEnabled;
+  const b=document.getElementById('voice-toggle-btn');
+  b.textContent=voiceEnabled?'🔊 Голос: ВКЛ':'🔇 Голос: ВЫКЛ';
+  b.style.background=voiceEnabled?'#10b981':'#64748b';
+}
+function spawnFX(em){
+  const el=document.createElement('div');el.className='fx-pop';el.textContent=em;
+  el.style.left=(parseInt(mp.style.left||165)+40)+'px';
+  el.style.top=(parseInt(mp.style.top||165)-10)+'px';
+  sc.appendChild(el);setTimeout(()=>el.remove(),800);
+}
+function updateStats(){
+  ['hunger','energy','clean','happy'].forEach(k=>{
+    stats[k]=Math.max(0,Math.min(100,stats[k]));
+    document.getElementById('v-'+k).textContent=stats[k];
+    document.getElementById('b-'+k).style.width=stats[k]+'%';
+  });
+}
 
 const outfits=[
   `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/><polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/><polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>`,
@@ -350,7 +372,13 @@ function changeHat(){hatIdx=(hatIdx+1)%hats.length;document.getElementById('h-nu
 
 function openRepair(){document.getElementById('repair-modal').style.display='flex';}
 function closeRepair(){document.getElementById('repair-modal').style.display='none';}
-function toggleDecor(id,btn){decorState[id]=!decorState[id];btn.classList.toggle('on',decorState[id]);['tree','rug','pic','lamp'].forEach(k=>document.getElementById('dec-'+k).style.display=(currentLoc==='room'&&decorState[k])?'block':'none');}
+function toggleDecor(id,btn){
+  decorState[id]=!decorState[id];
+  btn.classList.toggle('on',decorState[id]);
+  ['tree','rug','pic','lamp'].forEach(k=>{
+    document.getElementById('dec-'+k).style.display=(currentLoc==='room'&&decorState[k])?'block':'none';
+  });
+}
 
 function changeLocation(loc){
   currentLoc=loc;sc.className='bg-'+loc;mp.style.left='165px';mp.style.top='165px';
@@ -360,7 +388,20 @@ function changeLocation(loc){
   document.getElementById('fridge-svg').style.display=loc==='kitchen'?'block':'none';
   document.getElementById('table-set-svg').style.display=loc==='kitchen'?'block':'none';
   document.getElementById('bathtub-svg').style.display=loc==='bath'?'block':'none';
-  ['tree','rug','pic','lamp'].forEach(k=>document.getElementById('dec-'+k).style.display=(loc==='room'&&decorState[k])?'block':'none');
+  ['tree','rug','pic','lamp'].forEach(k=>{
+    document.getElementById('dec-'+k).style.display=(loc==='room'&&decorState[k])?'block':'none';
+  });
+
+  const host=document.getElementById('npc-host');
+  const greets={fox:'Лисичка: Привет, Кеша!',tuchka:'Тучка: Здравствуй, друг!',sanya:'Саня: Йоу, Кеша!'};
+  if(greets[loc]){
+    host.innerHTML=getHeroSVG(loc);
+    host.style.display='block';
+    host.onclick=()=>{spawnFX('❤️');say(greets[loc]);};
+  }else{
+    host.style.display='none';
+  }
+
   const act=document.getElementById('context-actions');
   if(loc==='bath')act.innerHTML=`<button class="btn" onclick="splashBath()">💦 Плюхнуться в ванну</button><button class="btn" onclick="brushTeeth()">🪥 Почистить зубы</button>`;
   else if(loc==='room')act.innerHTML=`<button class="btn" onclick="sleepKesha()">💤 Поспать</button><button class="btn" onclick="playHappy()">🐥 Поиграть с птенцами</button>`;
@@ -368,8 +409,17 @@ function changeLocation(loc){
   else act.innerHTML=`<button class="btn" onclick="playHappy()">🎉 Повеселиться</button><button class="btn" onclick="feed(15,'Перекусили!')">🍎 Яблоко</button>`;
 }
 
-function splashBath(){mp.style.left='235px';mp.style.top='215px';spawnFX('💦');stats.clean+=25;stats.happy+=10;updateStats();say('Бултых!! Как здорово плюхаться в пене!');setTimeout(()=>{if(currentLoc==='bath'){mp.style.left='165px';mp.style.top='165px';}},1800);}
-function brushTeeth(){const fx=document.getElementById('toothbrush-fx');fx.style.display='block';spawnFX('✨');stats.clean+=15;updateStats();say('Чистим-чистим зубки! Вжик-вжик!');setTimeout(()=>{fx.style.display='none';spawnFX('😁');},2200);}
+function splashBath(){
+  mp.style.left='235px';mp.style.top='215px';spawnFX('💦');
+  stats.clean+=25;stats.happy+=10;updateStats();
+  say('Бултых!! Как здорово плюхаться в пене!');
+  setTimeout(()=>{if(currentLoc==='bath'){mp.style.left='165px';mp.style.top='165px';}},1800);
+}
+function brushTeeth(){
+  const fx=document.getElementById('toothbrush-fx');fx.style.display='block';spawnFX('✨');
+  stats.clean+=15;updateStats();say('Чистим-чистим зубки! Вжик-вжик!');
+  setTimeout(()=>{fx.style.display='none';spawnFX('😁');},2200);
+}
 function sleepKesha(){stats.energy+=30;updateStats();spawnFX('💤');say('Хр-р-р... Выспался!');}
 function feed(n,msg){stats.hunger+=n;updateStats();spawnFX('😋');say(msg);}
 function playHappy(){stats.happy+=20;stats.energy-=5;updateStats();spawnFX('🎉');say('Ура! Весело играем!');}
@@ -382,7 +432,8 @@ function startPhoneGame(type){
   const scr=document.getElementById('phone-screen');scr.innerHTML='';
   if(type==='gears'){
     gameTimer=setInterval(()=>{
-      const g=document.createElement('div');g.className='gear-target';g.textContent='⚙️';g.style.left=Math.random()*80+'%';g.style.top=Math.random()*80+'%';
+      const g=document.createElement('div');g.className='gear-target';g.textContent='⚙️';
+      g.style.left=Math.random()*80+'%';g.style.top=Math.random()*80+'%';
       g.onclick=()=>{phoneScore++;document.getElementById('phone-score').textContent=phoneScore;stats.happy+=2;updateStats();g.remove();};
       scr.appendChild(g);setTimeout(()=>g.remove(),1400);
     },850);
@@ -406,7 +457,7 @@ function startPhoneGame(type){
     [0,1,2,3].forEach(i=>{document.getElementById('sb-'+i).onclick=()=>{if(lock)return;const b=document.getElementById('sb-'+i);b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),200);if(i===seq[step]){step++;if(step===seq.length){phoneScore+=5;document.getElementById('phone-score').textContent=phoneScore;stats.happy+=5;updateStats();setTimeout(next,600);}}else{document.getElementById('sim-info').textContent='Ошибка! Заново';seq=[];setTimeout(next,900);}};});
     setTimeout(next,500);
   }else if(type==='snow'){
-    scr.innerHTML=`<div style="font-size:12px;margin-bottom:6px">✂️ Нажимай на треугольник, чтобы вырезать!</div><svg id="snow-pad" viewBox="0 0 120 120" width="130" height="130" style="background:#bae6fd;border-radius:16px;cursor:pointer"><polygon points="60,10 105,105 15,105" fill="#fff"/></svg><button class="btn" style="margin-top:8px" onclick="revealSnowflake()">✨ Развернуть снежинку!</button>`;
+    scr.innerHTML=`<div style="font-size:12px;margin-bottom:6px">✂️ Нажимай на треугольник!</div><svg id="snow-pad" viewBox="0 0 120 120" width="130" height="130" style="background:#bae6fd;border-radius:16px;cursor:pointer"><polygon points="60,10 105,105 15,105" fill="#fff"/></svg><button class="btn" style="margin-top:8px" onclick="revealSnowflake()">✨ Развернуть снежинку!</button>`;
     const pad=document.getElementById('snow-pad');
     pad.onclick=e=>{const r=pad.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)*120,y=((e.clientY-r.top)/r.height)*120;const c=document.createElementNS(SVG_NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',8);c.setAttribute('fill','#bae6fd');pad.appendChild(c);};
   }
@@ -424,18 +475,24 @@ function renderChat(){const b=document.getElementById('chat-messages');b.innerHT
 async function sendMsg(){
   const inp=document.getElementById('chat-input'),txt=inp.value.trim();if(!txt)return;
   const npc=chatNpc,names={kesha:'Кеша',fox:'Лисичка',tuchka:'Тучка',sanya:'Саня'};
-  const roles={kesha:'Ты медвежонок Кеша из Ми-ми-мишек, весёлый изобретатель, любишь пряники и технику.',fox:'Ты Лисичка из Ми-ми-мишек, добрая, заботливая, любишь печь пироги.',tuchka:'Ты белый медвежонок Тучка из Ми-ми-мишек, спокойный, любишь природу и звёзды.',sanya:'Ты енот Саня из Ми-ми-мишек, озорной выдумщик и весельчак.'};
+  const fb={
+    kesha:['Эврика! Отличная идея!','Надо проверить это в моей лаборатории!'],
+    fox:['Приходи ко мне на малиновый пирог!','Как здорово ты придумал!'],
+    tuchka:['Мудрая мысль, друг!','Природа одобряет!'],
+    sanya:['Ха-ха, крутяк! Погнали играть!','Супер-идея для весёлого челленджа!']
+  };
   chatLogs[npc].push({s:myNick,t:txt,me:true});inp.value='';
-  chatLogs[npc].push({s:names[npc],t:'Думаю...',me:false});renderChat();
+  chatLogs[npc].push({s:names[npc],t:'Печатает...',me:false});renderChat();
+  let ans='';
   try{
-    const prompt=`${roles[npc]} Ответь коротко и дружелюбно (1-2 предложения) ребёнку на русском языке на сообщение: "${txt}"`;
-    const res=await fetch(AI_URL+encodeURIComponent(prompt));
-    const ans=(await res.text()).trim();
-    chatLogs[npc][chatLogs[npc].length-1].t=ans||'Ого, как интересно!';
-    if(npc==='kesha')say(ans);
-  }catch(e){
-    chatLogs[npc][chatLogs[npc].length-1].t='Вот это да! Давай скорее попробуем это вместе!';
-  }
+    const q=names[npc]+', ответь коротко ребёнку: '+txt;
+    const r=await fetch(AI_URL+encodeURIComponent(q)+'?model=openai');
+    const raw=(await r.text()).trim();
+    if(raw && !raw.startsWith('{')) ans=raw;
+  }catch(e){}
+  if(!ans){const arr=fb[npc];ans=arr[Math.floor(Math.random()*arr.length)];}
+  chatLogs[npc][chatLogs[npc].length-1].t=ans;
+  if(npc==='kesha')say(ans);
   renderChat();
 }
 
@@ -456,53 +513,6 @@ function joinOnline(){
 
 renderMyAvatar();
 changeLocation('room');
-/* === ДРУЗЬЯ В ГОСТЯХ И УМНЫЙ ИИ-ЧАТ === */
-const npcHost=document.createElement('div');
-npcHost.style.cssText='position:absolute;right:25px;bottom:35px;width:120px;height:155px;z-index:14;cursor:pointer;display:none';
-sc.appendChild(npcHost);
-
-const oldChangeLoc=changeLocation;
-changeLocation=function(loc){
-  oldChangeLoc(loc);
-  const greetings={
-    fox:'Лисичка: Привет, Кеша! Как здорово, что ты зашёл в гости!',
-    tuchka:'Тучка: Здравствуй, друг! Рад видеть тебя в своей берлоге!',
-    sanya:'Саня: Йоу, Кеша! Погнали веселиться!'
-  };
-  if(greetings[loc]){
-    npcHost.innerHTML=getHeroSVG(loc);
-    npcHost.style.display='block';
-    npcHost.onclick=()=>{spawnFX('❤️');say(greetings[loc]);};
-  }else{
-    npcHost.style.display='none';
-  }
-};
-changeLocation(currentLoc);
-
-sendMsg=async function(){
-  const inp=document.getElementById('chat-input'),txt=inp.value.trim();if(!txt)return;
-  const npc=chatNpc,names={kesha:'Кеша',fox:'Лисичка',tuchka:'Тучка',sanya:'Саня'};
-  const roles={kesha:'Ты медвежонок Кеша из Ми-ми-мишек, изобретатель.',fox:'Ты Лисичка из Ми-ми-мишек, добрая и любишь пироги.',tuchka:'Ты белый медвежонок Тучка из Ми-ми-мишек, любишь природу.',sanya:'Ты енот Саня из Ми-ми-мишек, весёлый выдумщик.'};
-  const fallback={
-    kesha:['Эврика! Отличная идея, давай соберём для этого новый прибор!','Ого! Надо срочно проверить это в моей лаборатории, только подкрепимся пряниками!','Звучит круто! Тучка говорит подумать, а я говорю — пора испытывать!'],
-    fox:['Ой, как здорово! Приходи ко мне на полянку, я как раз испекла малиновый пирог!','Какая чудесная мысль! Давай сделаем это вместе с Цыпой!','Хи-хи, мне очень нравится! Ты такой классный друг!'],
-    tuchka:['Мудрая мысль, друг. Природа подсказывает, что у нас всё получится!','Как интересно! Посмотри на облака — они сегодня похожи на твои идеи.','Спокойствие и дружба помогут нам в любом приключении!'],
-    sanya:['Ха-ха, вот это да! Давай устроим супер-челлендж или весёлый розыгрыш!','Крутяк! Я уже придумал, как сделать это ещё веселее!','Ого, ты умеешь удивлять! Погнали играть!']
-  };
-  chatLogs[npc].push({s:myNick,t:txt,me:true});inp.value='';
-  chatLogs[npc].push({s:names[npc],t:'Печатает...',me:false});renderChat();
-  let ans='';
-  try{
-    const prompt=`${roles[npc]} Ответь коротко (1-2 предложения) ребёнку на русском: ${txt}`;
-    const res=await fetch(AI_URL+encodeURIComponent(prompt)+'?model=openai');
-    const raw=(await res.text()).trim();
-    if(raw && !raw.startsWith('{') && !raw.includes('error')) ans=raw;
-  }catch(e){}
-  if(!ans){const arr=fallback[npc];ans=arr[Math.floor(Math.random()*arr.length)];}
-  chatLogs[npc][chatLogs[npc].length-1].t=ans;
-  if(npc==='kesha')say(ans);
-  renderChat();
-};
 </script>
 </body>
 </html>
