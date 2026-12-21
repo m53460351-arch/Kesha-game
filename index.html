@@ -278,7 +278,10 @@
 </div>
 
 <script>
+<script>
 const DB_URL=["https://","kesha-game-default-rtdb",".firebaseio.com"].join("");
+const AI_URL=["https://","text.pollinations.ai","/"].join("");
+const SVG_NS=["http://","www.w3.org","/2000/svg"].join("");
 const myId='p_'+Math.random().toString(36).substr(2,8);
 let isOnline=false,myNick='Кеша',myHero='kesha',roomCode='GLOBAL',currentLoc='room',chatNpc='kesha';
 let roomMode='create',usePass=false,generatedCode='1234',voiceEnabled=true;
@@ -291,14 +294,12 @@ let chatLogs={
   sanya:[{s:'Саня',t:'Йоу! Придумаем крутой розыгрыш или игру?',me:false}]
 };
 
-/* Плавное перетаскивание пальцем на iPhone */
 const mp=document.getElementById('my-player'),sc=document.getElementById('scene');
 let drag=false,dx=0,dy=0;
 mp.addEventListener('touchstart',e=>{drag=true;mp.style.transition='none';const p=e.touches[0];dx=p.clientX-mp.offsetLeft;dy=p.clientY-mp.offsetTop;},{passive:true});
 sc.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();const p=e.touches[0];mp.style.left=Math.max(0,Math.min(sc.clientWidth-mp.offsetWidth,p.clientX-dx))+'px';mp.style.top=Math.max(40,Math.min(sc.clientHeight-mp.offsetHeight,p.clientY-dy))+'px';},{passive:false});
 sc.addEventListener('touchend',()=>{drag=false;mp.style.transition='left .3s,top .3s';});
 
-/* Падающие снежинки */
 setInterval(()=>{
   if(currentLoc!=='park'&&currentLoc!=='room')return;
   const f=document.createElement('div');f.textContent='❄️';
@@ -306,7 +307,6 @@ setInterval(()=>{
   sc.appendChild(f);setTimeout(()=>{f.style.top='105%';f.style.opacity='0';},50);setTimeout(()=>f.remove(),4100);
 },900);
 
-/* Повторюшка */
 function startRepeatVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){const t=prompt('Напиши, что повторить за тобой:');if(t)say(t);return;}
@@ -349,12 +349,10 @@ function renderMyAvatar(){document.getElementById('my-avatar').innerHTML=getHero
 function changeClothes(){outfitIdx=(outfitIdx+1)%outfits.length;document.getElementById('c-num').textContent=outfitIdx+1;renderMyAvatar();say('Новый костюм!');}
 function changeHat(){hatIdx=(hatIdx+1)%hats.length;document.getElementById('h-num').textContent=hatIdx+1;renderMyAvatar();say('Новая шляпа!');}
 
-/* Ремонт */
 function openRepair(){document.getElementById('repair-modal').style.display='flex';}
 function closeRepair(){document.getElementById('repair-modal').style.display='none';}
 function toggleDecor(id,btn){decorState[id]=!decorState[id];btn.classList.toggle('on',decorState[id]);['tree','rug','pic','lamp'].forEach(k=>document.getElementById('dec-'+k).style.display=(currentLoc==='room'&&decorState[k])?'block':'none');}
 
-/* Локации и Ванная */
 function changeLocation(loc){
   currentLoc=loc;sc.className='bg-'+loc;mp.style.left='165px';mp.style.top='165px';
   document.getElementById('bed').style.display=loc==='room'?'block':'none';
@@ -377,7 +375,6 @@ function sleepKesha(){stats.energy+=30;updateStats();spawnFX('💤');say('Хр-�
 function feed(n,msg){stats.hunger+=n;updateStats();spawnFX('😋');say(msg);}
 function playHappy(){stats.happy+=20;stats.energy-=5;updateStats();spawnFX('🎉');say('Ура! Весело играем!');}
 
-/* Телефон и 4 мини-игры (включая Вырежи снежинку) */
 function openPhone(){document.getElementById('phone-modal').style.display='flex';startPhoneGame('gears');}
 function closePhone(){clearInterval(gameTimer);document.getElementById('phone-modal').style.display='none';}
 function startPhoneGame(type){
@@ -410,19 +407,18 @@ function startPhoneGame(type){
     [0,1,2,3].forEach(i=>{document.getElementById('sb-'+i).onclick=()=>{if(lock)return;const b=document.getElementById('sb-'+i);b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),200);if(i===seq[step]){step++;if(step===seq.length){phoneScore+=5;document.getElementById('phone-score').textContent=phoneScore;stats.happy+=5;updateStats();setTimeout(next,600);}}else{document.getElementById('sim-info').textContent='Ошибка! Заново';seq=[];setTimeout(next,900);}};});
     setTimeout(next,500);
   }else if(type==='snow'){
-    scr.innerHTML=`<div style="font-size:12px;margin-bottom:6px">✂️ Нажимай на треугольник, чтобы вырезать узор!</div><svg id="snow-pad" viewBox="0 0 120 120" width="130" height="130" style="background:#bae6fd;border-radius:16px;cursor:pointer"><polygon points="60,10 105,105 15,105" fill="#fff"/></svg><button class="btn" style="margin-top:8px" onclick="revealSnowflake()">✨ Развернуть снежинку!</button>`;
+    scr.innerHTML=`<div style="font-size:12px;margin-bottom:6px">✂️ Нажимай на треугольник, чтобы вырезать!</div><svg id="snow-pad" viewBox="0 0 120 120" width="130" height="130" style="background:#bae6fd;border-radius:16px;cursor:pointer"><polygon points="60,10 105,105 15,105" fill="#fff"/></svg><button class="btn" style="margin-top:8px" onclick="revealSnowflake()">✨ Развернуть снежинку!</button>`;
     const pad=document.getElementById('snow-pad');
-    pad.onclick=e=>{const r=pad.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)*120,y=((e.clientY-r.top)/r.height)*120;const c=document.createElementNS('http://w3.org');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',8);c.setAttribute('fill','#bae6fd');pad.appendChild(c);};
+    pad.onclick=e=>{const r=pad.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)*120,y=((e.clientY-r.top)/r.height)*120;const c=document.createElementNS(SVG_NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',8);c.setAttribute('fill','#bae6fd');pad.appendChild(c);};
   }
 }
 function revealSnowflake(){
   const scr=document.getElementById('phone-screen'),cuts=document.getElementById('snow-pad').innerHTML;
   let arms='';for(let i=0;i<6;i++)arms+=`<g transform="rotate(${i*60} 60 60)">${cuts}</g>`;
-  scr.innerHTML=`<div style="font-size:13px;margin-bottom:6px">❄️ Вот какая красота получилась! (+10 очков)</div><svg viewBox="0 0 120 120" width="150" height="150">${arms}</svg><button class="btn" style="margin-top:8px" onclick="startPhoneGame('snow')">✂️ Вырезать ещё</button>`;
+  scr.innerHTML=`<div style="font-size:13px;margin-bottom:6px">❄️ Красота! (+10 очков)</div><svg viewBox="0 0 120 120" width="150" height="150">${arms}</svg><button class="btn" style="margin-top:8px" onclick="startPhoneGame('snow')">✂️ Вырезать ещё</button>`;
   phoneScore+=10;document.getElementById('phone-score').textContent=phoneScore;stats.happy+=10;updateStats();say('Ух ты, какая ажурная снежинка!');
 }
 
-/* Реальный ИИ-Чат с персонажами */
 function toggleChat(open){document.getElementById('chat-modal').style.display=open?'flex':'none';if(open)renderChat();}
 function switchChatTab(npc){chatNpc=npc;['kesha','fox','tuchka','sanya'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('active',k===npc));renderChat();}
 function renderChat(){const b=document.getElementById('chat-messages');b.innerHTML=chatLogs[chatNpc].map(m=>`<div class="msg ${m.me?'me':'other'}"><b>${m.s}:</b> ${m.t}</div>`).join('');b.scrollTop=b.scrollHeight;}
@@ -434,7 +430,7 @@ async function sendMsg(){
   chatLogs[npc].push({s:names[npc],t:'Думаю...',me:false});renderChat();
   try{
     const prompt=`${roles[npc]} Ответь коротко и дружелюбно (1-2 предложения) ребёнку на русском языке на сообщение: "${txt}"`;
-    const res=await fetch('https://pollinations.ai);
+    const res=await fetch(AI_URL+encodeURIComponent(prompt));
     const ans=(await res.text()).trim();
     chatLogs[npc][chatLogs[npc].length-1].t=ans||'Ого, как интересно!';
     if(npc==='kesha')say(ans);
@@ -444,7 +440,6 @@ async function sendMsg(){
   renderChat();
 }
 
-/* Онлайн с выбором карты */
 function openOnlineModal(){generatedCode=String(Math.floor(1000+Math.random()*9000));document.getElementById('gen-code-text').textContent=generatedCode;document.getElementById('online-modal').style.display='flex';}
 function closeOnlineModal(){document.getElementById('online-modal').style.display='none';}
 function selectHero(h,el){myHero=h;document.querySelectorAll('.char-opt').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
