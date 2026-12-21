@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Тамагочи Кеша — Ми-ми-мишки</title>
+<title>Кеша-друг! Твой лучший друг!</title>
 <style>
   *{box-sizing:border-box;user-select:none;-webkit-user-select:none;font-family:system-ui,-apple-system,sans-serif}
   body{margin:0;background:#e8f4f8;display:flex;justify-content:center;align-items:center;min-height:100vh}
@@ -273,7 +273,16 @@
 </div>
 
 <script>
-const DB_URL=["https://","kesha-game-default-rtdb",".firebaseio.com"].join("");
+const mp=document.getElementById('my-player'),sc=document.getElementById('scene');
+let drag=false,dx=0,dy=0;
+function startDrag(e){drag=true;mp.style.transition='none';const p=e.touches?e.touches[0]:e;dx=p.clientX-mp.offsetLeft;dy=p.clientY-mp.offsetTop;}
+function moveDrag(e){if(!drag)return;const p=e.touches?e.touches[0]:e;const maxX=sc.clientWidth-mp.offsetWidth,maxY=sc.clientHeight-mp.offsetHeight;mp.style.left=Math.max(0,Math.min(maxX,p.clientX-dx))+'px';mp.style.top=Math.max(40,Math.min(maxY,p.clientY-dy))+'px';}
+function endDrag(){drag=false;mp.style.transition='left .3s,top .3s';}
+mp.addEventListener('touchstart',startDrag,{passive:true});
+document.addEventListener('touchmove',moveDrag,{passive:true});
+document.addEventListener('touchend',endDrag);
+
+ const DB_URL=["https://","kesha-game-default-rtdb",".firebaseio.com"].join("");
 const myId='p_'+Math.random().toString(36).substr(2,8);
 let isOnline=false,myNick='Кеша',myHero='kesha',roomCode='GLOBAL',currentLoc='room',chatMode='kesha';
 let roomMode='create',usePass=false,generatedCode='1234',voiceEnabled=true;
