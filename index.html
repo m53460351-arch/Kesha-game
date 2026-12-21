@@ -513,6 +513,31 @@ function joinOnline(){
 
 renderMyAvatar();
 changeLocation('room');
+ let ruVoice=null;
+function loadVoices(){
+  if(!('speechSynthesis'in window))return;
+  const vs=window.speechSynthesis.getVoices();
+  ruVoice=vs.find(v=>v.lang.includes('ru'))||null;
+}
+if('speechSynthesis'in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+say=function(txt){
+  document.getElementById('speech').textContent=txt;
+  if(!voiceEnabled||!('speechSynthesis'in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.resume();
+    const u=new SpeechSynthesisUtterance(txt);
+    if(ruVoice)u.voice=ruVoice;
+    u.lang='ru-RU';
+    u.pitch=1.35;
+    u.rate=1.08;
+    setTimeout(()=>window.speechSynthesis.speak(u),60);
+  }catch(e){}
+};
+
 </script>
 </body>
 </html>
