@@ -24,24 +24,29 @@
   .bg-sanya{background:linear-gradient(180deg,#dcfce7 0%,#bbf7d0 68%,#22c55e 68%,#15803d 100%)}
   #speech{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff;padding:7px 14px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:13px;font-weight:700;color:#1e293b;z-index:20;max-width:90%;text-align:center;pointer-events:none}
   .player-wrap{position:absolute;width:125px;height:180px;display:flex;flex-direction:column;align-items:center;transition:left .25s linear,top .25s linear;pointer-events:none}
-  #my-player{left:165px;top:165px;cursor:grab;z-index:16;pointer-events:auto;transition:none}
+  #my-player{left:165px;top:165px;cursor:grab;z-index:16;pointer-events:auto;transition:left .3s,top .3s}
   .nick-tag{background:rgba(15,23,42,.8);color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-bottom:2px;display:none}
   .online-active .nick-tag{display:block}
   #my-player .nick-tag{background:#2563eb}
   .prop{position:absolute;z-index:6;cursor:pointer;filter:drop-shadow(0 5px 6px rgba(0,0,0,.15));transition:transform .12s}
   .prop:active{transform:scale(.94)}
-  #bed{left:10px;bottom:26px;width:165px;height:110px}
-  #bathtub-svg{right:10px;bottom:24px;width:180px;height:120px}
+  #bed{left:10px;bottom:26px;width:155px;height:105px}
+  #bathtub-svg{right:10px;bottom:22px;width:185px;height:125px;z-index:17}
   #fridge-svg{left:10px;bottom:32px;width:100px;height:175px}
   #table-set-svg{right:10px;bottom:24px;width:160px;height:110px}
   #tsypa{right:75px;bottom:14px;width:54px;height:64px;z-index:12}
   #tsypusha{right:16px;bottom:14px;width:54px;height:64px;z-index:12}
+  .decor-item{position:absolute;z-index:5;cursor:pointer;display:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+  #dec-tree{right:85px;bottom:75px;width:110px;height:150px}
+  #dec-rug{left:135px;bottom:14px;width:150px;height:44px;z-index:4}
+  #dec-pic{left:185px;top:118px;width:75px;height:60px}
+  #dec-lamp{left:168px;bottom:85px;width:45px;height:110px}
   .easter{position:absolute;font-size:22px;cursor:pointer;z-index:14;opacity:.85}
   #voice-toggle-btn,#online-btn,#open-chat-btn{position:absolute;color:#fff;border:none;border-radius:18px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer;z-index:25}
   #voice-toggle-btn{top:52px;left:10px;background:#10b981;border-bottom:3px solid #065f46}
   #online-btn{top:52px;right:10px;background:#f59e0b;border-bottom:3px solid #92400e}
   #open-chat-btn{top:88px;right:10px;background:#3b82f6;border-bottom:3px solid #1e3a8a}
-  #online-modal{position:absolute;inset:0;background:rgba(15,23,42,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal-bg{position:absolute;inset:0;background:rgba(15,23,42,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
   .login-card{background:#fff;padding:18px;border-radius:20px;width:100%;max-width:340px;text-align:center;position:relative;max-height:92%;overflow-y:auto}
   .login-card input{width:100%;padding:9px 12px;border-radius:12px;border:2px solid #cbd5e1;font-size:14px;font-weight:700;margin-bottom:9px;text-align:center;user-select:text;-webkit-user-select:text}
   .char-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
@@ -66,13 +71,25 @@
   .msg{padding:7px 11px;border-radius:14px;font-size:13px;max-width:85%;word-wrap:break-word}
   .msg.other{background:#f1f5f9;color:#0f172a;align-self:flex-start}
   .msg.me{background:#2563eb;color:#fff;align-self:flex-end}
-  .msg-author{font-size:10px;font-weight:700;opacity:.75;display:block}
   .chat-input-row{display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0}
   .chat-input-row input{flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:20px;font-size:13px;user-select:text;-webkit-user-select:text}
   .chat-input-row button{background:#2563eb;color:#fff;border:none;border-radius:20px;padding:0 14px;font-weight:700}
-  #phone-modal{position:absolute;inset:20px;background:#1e293b;border-radius:26px;border:6px solid #0f172a;z-index:60;display:none;flex-direction:column;color:#fff;padding:14px}
-  #gear-area{flex:1;background:#334155;border-radius:14px;position:relative;overflow:hidden;margin-top:8px}
+  #phone-modal{position:absolute;inset:18px;background:#1e293b;border-radius:26px;border:6px solid #0f172a;z-index:60;display:none;flex-direction:column;color:#fff;padding:12px}
+  .phone-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+  .p-tab{background:#334155;color:#fff;border:none;border-radius:10px;padding:6px 4px;font-size:11px;font-weight:700;cursor:pointer}
+  .p-tab.active{background:#3b82f6}
+  #phone-screen{flex:1;background:#334155;border-radius:14px;position:relative;overflow:hidden;margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .gear-target{position:absolute;font-size:30px;cursor:pointer}
+  .fall-item{position:absolute;font-size:28px;pointer-events:none}
+  #basket{position:absolute;bottom:8px;font-size:34px;cursor:pointer}
+  .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:160px;height:160px}
+  .sim-btn{border-radius:16px;border:none;font-size:26px;opacity:.6;transition:opacity .15s,transform .1s}
+  .sim-btn.lit{opacity:1;transform:scale(1.08);box-shadow:0 0 15px #fff}
+  .repair-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .rep-btn{padding:10px 6px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:12px;cursor:pointer}
+  .rep-btn.on{border-color:#16a34a;background:#dcfce7;color:#15803d}
+  #toothbrush-fx{position:absolute;top:52px;left:22px;font-size:32px;display:none;z-index:30;animation:brushAnim .35s infinite alternate}
+  @keyframes brushAnim{0%{transform:translateX(-10px) rotate(-15deg)}100%{transform:translateX(14px) rotate(15deg)}}
   .controls{background:#f1f5f9;padding:8px;border-top:2px solid #e2e8f0;display:flex;flex-direction:column;gap:6px;z-index:10}
   .action-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px}
   .btn{background:#fff;border:1px solid #cbd5e1;border-bottom:4px solid #94a3b8;border-radius:12px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;color:#1e293b}
@@ -90,19 +107,27 @@
     <div class="stat">🧼 Чистота <span id="v-clean">90</span>%<div class="bar"><div id="b-clean" class="fill" style="width:90%;background:#06b6d4"></div></div></div>
     <div class="stat">😊 Радость <span id="v-happy">95</span>%<div class="bar"><div id="b-happy" class="fill" style="width:95%;background:#ec4899"></div></div></div>
   </div>
-
   <div id="scene" class="bg-room">
-    <div id="speech">Привет! Я Кеша! Потаскай меня по комнате!</div>
+    <div id="speech">Привет! Я Кеша! Загляни в ванную или в ремонт!</div>
     <button id="voice-toggle-btn" onclick="toggleVoice()">🔊 Голос: ВКЛ</button>
     <button id="online-btn" onclick="openOnlineModal()">🌐 Онлайн</button>
     <button id="open-chat-btn" onclick="toggleChat(true)">💬 Чат</button>
-
     <div class="easter" style="top:130px;left:18px" onclick="triggerMeme(0)">⚙️</div>
     <div class="easter" style="top:135px;right:18px" onclick="triggerMeme(1)">🍪</div>
     <div class="easter" style="bottom:145px;left:15px" onclick="triggerMeme(2)">🛸</div>
 
-    <!-- Окно Онлайн: Создать комнату / Зайти в комнату / Пароль -->
-    <div id="online-modal">
+    <!-- Декор из Ремонта -->
+    <svg id="dec-tree" class="decor-item" viewBox="0 0 120 160" onclick="say('С наступающим! Ёлочка сверкает!')">
+      <rect x="52" y="130" width="16" height="22" fill="#78350f"/>
+      <polygon points="60,12 20,65 100,65" fill="#16a34a"/><polygon points="60,42 14,100 106,100" fill="#15803d"/><polygon points="60,74 10,134 110,134" fill="#166534"/>
+      <polygon points="60,2 64,12 74,12 66,18 69,28 60,22 51,28 54,18 46,12 56,12" fill="#facc15"/>
+      <circle cx="48" cy="52" r="5" fill="#ef4444"/><circle cx="74" cy="56" r="5" fill="#38bdf8"/><circle cx="40" cy="88" r="5" fill="#facc15"/><circle cx="78" cy="86" r="5" fill="#f472b6"/><circle cx="58" cy="115" r="6" fill="#ef4444"/><circle cx="85" cy="120" r="5" fill="#38bdf8"/>
+    </svg>
+    <svg id="dec-rug" class="decor-item" viewBox="0 0 160 50"><ellipse cx="80" cy="25" rx="74" ry="20" fill="#f43f5e" stroke="#facc15" stroke-width="4"/></svg>
+    <svg id="dec-pic" class="decor-item" viewBox="0 0 80 65"><rect x="4" y="4" width="72" height="57" rx="6" fill="#38bdf8" stroke="#92400e" stroke-width="5"/><polygon points="40,14 30,36 50,36" fill="#ef4444"/><rect x="34" y="36" width="12" height="12" fill="#fff"/></svg>
+    <svg id="dec-lamp" class="decor-item" viewBox="0 0 50 120" onclick="say('Уютный свет!')"><rect x="22" y="40" width="6" height="72" fill="#78350f"/><rect x="12" y="110" width="26" height="6" rx="3" fill="#78350f"/><polygon points="10,42 40,42 32,12 18,12" fill="#facc15"/></svg>
+    <!-- Окно Онлайн -->
+    <div id="online-modal" class="modal-bg">
       <div class="login-card">
         <button class="close-modal-x" onclick="closeOnlineModal()">✕</button>
         <h3 style="margin:0 0 8px">🌐 Онлайн-игра</h3>
@@ -115,13 +140,10 @@
           <div class="char-opt" onclick="selectHero('tsypa',this)">🐥 Цыпа</div>
           <div class="char-opt" onclick="selectHero('tsypusha',this)">🩷 Цыпуша</div>
         </div>
-
         <div class="mode-btns">
           <button class="mode-btn active" id="m-create" onclick="setRoomMode('create')">➕ Создать комнату</button>
           <button class="mode-btn" id="m-join" onclick="setRoomMode('join')">🔑 Зайти в комнату</button>
         </div>
-
-        <!-- Блок создания комнаты -->
         <div id="box-create">
           <div class="code-box">Код твоей комнаты: <span id="gen-code-text">1234</span></div>
           <div class="pass-toggle">
@@ -130,16 +152,29 @@
           </div>
           <input type="text" id="create-pass-input" placeholder="Придумай пароль" maxlength="12" style="display:none">
         </div>
-
-        <!-- Блок входа в комнату -->
         <div id="box-join" style="display:none">
-          <input type="text" id="join-code-input" placeholder="Введи код комнаты (или пусто = общая)" maxlength="12" style="text-transform:uppercase">
-          <input type="text" id="join-pass-input" placeholder="Пароль (если комната с паролем)" maxlength="12">
+          <input type="text" id="join-code-input" placeholder="Код комнаты (пусто = общая)" maxlength="12" style="text-transform:uppercase">
+          <input type="text" id="join-pass-input" placeholder="Пароль (если нужен)" maxlength="12">
         </div>
-
         <button class="start-btn" onclick="joinOnline()">🚀 Поехали!</button>
       </div>
     </div>
+
+    <!-- Окно Ремонта -->
+    <div id="repair-modal" class="modal-bg">
+      <div class="login-card">
+        <button class="close-modal-x" onclick="closeRepair()">✕</button>
+        <h3 style="margin:0 0 6px">🛠️ Ремонт и уют</h3>
+        <p style="font-size:12px;color:#64748b;margin:0 0 8px">Нажми, чтобы поставить или убрать в комнате:</p>
+        <div class="repair-grid">
+          <button class="rep-btn" id="rep-tree" onclick="toggleDecor('tree',this)">🎄 Нарядная ёлка</button>
+          <button class="rep-btn" id="rep-rug" onclick="toggleDecor('rug',this)">🧶 Мягкий коврик</button>
+          <button class="rep-btn" id="rep-pic" onclick="toggleDecor('pic',this)">🚀 Картина с ракетой</button>
+          <button class="rep-btn" id="rep-lamp" onclick="toggleDecor('lamp',this)">💡 Уютный торшер</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Чат -->
     <div id="chat-modal">
       <div class="chat-header">
@@ -156,70 +191,61 @@
       </div>
     </div>
 
-    <!-- Телефон -->
+    <!-- Телефон с 3 мини-играми -->
     <div id="phone-modal">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span>📱 Шестерёнки: <b id="gear-score">0</b></span>
+        <span>📱 Очки: <b id="phone-score">0</b></span>
         <button onclick="closePhone()" style="background:#ef4444;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-weight:700">✕</button>
       </div>
-      <div id="gear-area"></div>
+      <div class="phone-tabs">
+        <button class="p-tab active" id="pt-gears" onclick="startPhoneGame('gears')">⚙️ Шестерни</button>
+        <button class="p-tab" id="pt-catch" onclick="startPhoneGame('catch')">🍪 Пряники</button>
+        <button class="p-tab" id="pt-simon" onclick="startPhoneGame('simon')">💡 Память</button>
+      </div>
+      <div id="phone-screen"></div>
     </div>
 
-    <!-- Кровать -->
+    <!-- Предметы на сцене -->
     <svg id="bed" class="prop" viewBox="0 0 210 135" onclick="sleepKesha()">
       <rect x="14" y="95" width="12" height="32" rx="4" fill="#78350f"/><rect x="184" y="95" width="12" height="32" rx="4" fill="#78350f"/>
-      <path d="M12 28 Q12 16 24 16 L32 16 Q40 16 40 28 L40 98 L12 98 Z" fill="#92400e"/>
-      <path d="M174 54 Q174 44 184 44 L190 44 Q198 44 198 54 L198 98 L174 98 Z" fill="#92400e"/>
-      <rect x="34" y="64" width="144" height="26" rx="8" fill="#fef3c7"/>
-      <rect x="38" y="46" width="44" height="22" rx="10" fill="#fff"/>
-      <path d="M74 60 L172 60 Q180 60 180 68 L180 92 L74 92 Z" fill="#2563eb"/>
-      <rect x="10" y="88" width="190" height="16" rx="6" fill="#78350f"/>
+      <path d="M12 28 Q12 16 24 16 L40 16 L40 98 L12 98 Z" fill="#92400e"/><path d="M174 54 Q174 44 184 44 L198 44 L198 98 L174 98 Z" fill="#92400e"/>
+      <rect x="34" y="64" width="144" height="26" rx="8" fill="#fef3c7"/><rect x="38" y="46" width="44" height="22" rx="10" fill="#fff"/>
+      <path d="M74 60 L180 60 L180 92 L74 92 Z" fill="#2563eb"/><rect x="10" y="88" width="190" height="16" rx="6" fill="#78350f"/>
     </svg>
 
-    <!-- Ванна -->
     <svg id="bathtub-svg" class="prop" viewBox="0 0 220 150" style="display:none" onclick="splashBath()">
       <path d="M185 80 L185 20 Q185 10 172 10 L162 10" stroke="#94a3b8" stroke-width="6" fill="none"/>
-      <g id="bath-water" style="display:none"><rect x="24" y="72" width="168" height="16" rx="8" fill="#38bdf8"/><circle cx="55" cy="70" r="11" fill="#fff"/><circle cx="95" cy="70" r="12" fill="#fff"/><circle cx="140" cy="70" r="11" fill="#fff"/></g>
+      <g id="bath-water"><rect x="24" y="72" width="168" height="16" rx="8" fill="#38bdf8"/><circle cx="55" cy="70" r="11" fill="#fff"/><circle cx="95" cy="70" r="12" fill="#fff"/><circle cx="140" cy="70" r="11" fill="#fff"/></g>
       <path d="M18 80 L198 80 L188 118 Q184 130 168 130 L48 130 Q32 130 28 118 Z" fill="#fff" stroke="#cbd5e1" stroke-width="4"/>
       <rect x="12" y="74" width="192" height="10" rx="5" fill="#f1f5f9"/>
     </svg>
 
-    <!-- Холодильник и стол -->
     <svg id="fridge-svg" class="prop" viewBox="0 0 120 210" style="display:none" onclick="feed(20,'В холодильнике свежие пряники!')">
-      <rect x="12" y="10" width="96" height="190" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
-      <line x1="12" y1="72" x2="108" y2="72" stroke="#94a3b8" stroke-width="4"/>
+      <rect x="12" y="10" width="96" height="190" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/><line x1="12" y1="72" x2="108" y2="72" stroke="#94a3b8" stroke-width="4"/>
       <rect x="92" y="34" width="6" height="24" rx="3" fill="#64748b"/><rect x="92" y="88" width="6" height="42" rx="3" fill="#64748b"/>
     </svg>
+
     <svg id="table-set-svg" class="prop" viewBox="0 0 200 135" style="display:none" onclick="feed(15,'Попил чаю за столом!')">
-      <rect x="158" y="38" width="10" height="88" rx="4" fill="#b45309"/><rect x="122" y="76" width="46" height="10" rx="4" fill="#d97706"/>
-      <rect x="126" y="86" width="8" height="40" fill="#92400e"/><rect x="156" y="86" width="8" height="40" fill="#92400e"/>
-      <rect x="24" y="68" width="10" height="58" fill="#78350f"/><rect x="104" y="68" width="10" height="58" fill="#78350f"/>
-      <rect x="12" y="58" width="114" height="12" rx="6" fill="#b45309"/>
+      <rect x="24" y="68" width="10" height="58" fill="#78350f"/><rect x="104" y="68" width="10" height="58" fill="#78350f"/><rect x="12" y="58" width="114" height="12" rx="6" fill="#b45309"/>
       <circle cx="50" cy="52" r="6" fill="#d97706"/><rect x="88" y="42" width="14" height="16" rx="3" fill="#ef4444"/>
     </svg>
 
-    <!-- Цыпа на полу -->
     <svg id="tsypa" class="prop" viewBox="0 0 100 110" onclick="say('Цыпа: Пи-пи-пи!')">
       <ellipse cx="50" cy="65" rx="32" ry="34" fill="#facc15"/><circle cx="50" cy="35" r="24" fill="#facc15"/>
-      <path d="M45 12 Q50 2 55 12" stroke="#eab308" stroke-width="4" fill="none"/>
-      <circle cx="42" cy="32" r="4" fill="#000"/><circle cx="58" cy="32" r="4" fill="#000"/>
+      <path d="M45 12 Q50 2 55 12" stroke="#eab308" stroke-width="4" fill="none"/><circle cx="42" cy="32" r="4" fill="#000"/><circle cx="58" cy="32" r="4" fill="#000"/>
       <polygon points="45,38 55,38 50,47" fill="#f97316"/>
-      <path d="M36 98 L32 108 M44 98 L44 108 M64 98 L68 108 M56 98 L56 108" stroke="#f97316" stroke-width="3"/>
     </svg>
 
-    <!-- Цыпуша на полу -->
     <svg id="tsypusha" class="prop" viewBox="0 0 100 110" onclick="say('Цыпуша: Пи-пи! Привет, Кеша!')">
       <ellipse cx="50" cy="65" rx="31" ry="33" fill="#f472b6"/><circle cx="50" cy="35" r="23" fill="#f472b6"/>
-      <polygon points="40,12 50,18 40,22" fill="#ec4899"/><polygon points="60,12 50,18 60,22" fill="#ec4899"/><circle cx="50" cy="17" r="4" fill="#fbcfe8"/>
-      <circle cx="42" cy="33" r="4" fill="#000"/><circle cx="58" cy="33" r="4" fill="#000"/>
-      <polygon points="45,39 55,39 50,47" fill="#fb923c"/>
-      <path d="M36 98 L32 108 M44 98 L44 108 M64 98 L68 108 M56 98 L56 108" stroke="#fb923c" stroke-width="3"/>
+      <polygon points="40,12 50,18 40,22" fill="#ec4899"/><polygon points="60,12 50,18 60,22" fill="#ec4899"/>
+      <circle cx="42" cy="33" r="4" fill="#000"/><circle cx="58" cy="33" r="4" fill="#000"/><polygon points="45,39 55,39 50,47" fill="#fb923c"/>
     </svg>
 
     <div id="remote-players"></div>
-
     <div id="my-player" class="player-wrap">
       <div class="nick-tag" id="my-nick-tag">Кеша</div>
+      <div id="toothbrush-fx">🪥🫧</div>
       <div id="my-avatar" style="width:120px;height:155px;" onclick="triggerMeme(3)"></div>
     </div>
   </div>
@@ -227,10 +253,10 @@
   <div class="controls">
     <div class="action-row" id="context-actions"></div>
     <div class="action-row">
+      <button class="btn" onclick="openRepair()">🛠️ Ремонт</button>
       <button class="btn" onclick="changeClothes()">👕 Костюм (<span id="c-num">1</span>/6)</button>
       <button class="btn" onclick="changeHat()">🎩 Шляпа (<span id="h-num">1</span>/5)</button>
       <button class="btn" onclick="openPhone()">📱 Телефон</button>
-      <button class="btn" onclick="useTool()">🔧 Инструмент</button>
     </div>
     <select id="loc-select" onchange="changeLocation(this.value)">
       <option value="room">🏠 Дом Кеши — Комната</option>
@@ -247,335 +273,240 @@
 </div>
 
 <script>
-  const DB_URL=["https://","kesha-game-default-rtdb",".firebaseio.com"].join("");
-  const myId='p_'+Math.random().toString(36).substr(2,8);
-  let isOnline=false,myNick='Кеша',myHero='kesha',roomCode='GLOBAL',currentLoc='room',chatMode='kesha';
-  let roomMode='create',usePass=false,generatedCode='1234';
-  let keshaBotHistory=[{sender:'Кеша',text:'Привет! Спроси про изобретения, Саню или Цыпушу!',me:false}];
-  let stats={hunger:80,energy:85,clean:90,happy:95},outfitIdx=0,hatIdx=0,gearScore=0,voiceEnabled=true;
+const DB_URL=["https://","kesha-game-default-rtdb",".firebaseio.com"].join("");
+const myId='p_'+Math.random().toString(36).substr(2,8);
+let isOnline=false,myNick='Кеша',myHero='kesha',roomCode='GLOBAL',currentLoc='room',chatMode='kesha';
+let roomMode='create',usePass=false,generatedCode='1234',voiceEnabled=true;
+let keshaBotHistory=[{sender:'Кеша',text:'Привет! Спроси про изобретения, ванну или ёлку!',me:false}];
+let stats={hunger:80,energy:85,clean:90,happy:95},outfitIdx=0,hatIdx=0,phoneScore=0,gameTimer=null;
+let decorState={tree:false,rug:false,pic:false,lamp:false};
 
-  const memes=[
-    "Мем: Эврика! Я изобрёл вечный двигатель из скотча и шишки!",
-    "Мем: Без пряников даже самый гениальный медведь не работает!",
-    "Мем: Тучка, это не НЛО, это мой новый тостер-вертолёт!",
-    "Мем: Я не упрямый, я просто целеустремлённый изобретатель!"
-  ];
-  function triggerMeme(i){playSound('pop');spawnFX('😂');say(memes[i%memes.length]);}
+const memes=["Эврика! Вечный двигатель готов!","Без пряников даже гений не работает!","Тучка, это не НЛО, это тостер-вертолёт!","Я целеустремлённый изобретатель!"];
+function triggerMeme(i){playSound('pop');spawnFX('😂');say(memes[i%memes.length]);}
 
-  let audioCtx=null;
-  function playSound(t){
-    try{
-      if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==='suspended')audioCtx.resume();
-      const o=audioCtx.createOscillator(),g=audioCtx.createGain(),n=audioCtx.currentTime;
-      o.connect(g);g.connect(audioCtx.destination);
-      o.type=t==='splash'?'triangle':t==='eat'?'square':'sine';
-      o.frequency.setValueAtTime(t==='splash'?280:440,n);
-      o.frequency.exponentialRampToValueAtTime(t==='splash'?110:780,n+.12);
-      g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.01,n+.14);
-      o.start(n);o.stop(n+.14);
-    }catch(e){}
-  }
-  document.addEventListener('click',e=>{if(e.target.classList.contains('btn'))playSound('pop');});
+let audioCtx=null;
+function playSound(t){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),n=audioCtx.currentTime;
+    o.connect(g);g.connect(audioCtx.destination);
+    o.type=t==='splash'?'triangle':'sine';
+    o.frequency.setValueAtTime(t==='splash'?260:460,n);
+    o.frequency.exponentialRampToValueAtTime(t==='splash'?110:760,n+.12);
+    g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.01,n+.14);
+    o.start(n);o.stop(n+.14);
+  }catch(e){}
+}
 
-  function spawnFX(em){
-    const sc=document.getElementById('scene'),mp=document.getElementById('my-player'),el=document.createElement('div');
-    el.className='fx-pop';el.textContent=em;el.style.left=(parseInt(mp.style.left||165)+40)+'px';el.style.top=(parseInt(mp.style.top||165)-10)+'px';
-    sc.appendChild(el);setTimeout(()=>el.remove(),800);
-  }
+function spawnFX(em){
+  const sc=document.getElementById('scene'),mp=document.getElementById('my-player'),el=document.createElement('div');
+  el.className='fx-pop';el.textContent=em;el.style.left=(parseInt(mp.style.left||165)+40)+'px';el.style.top=(parseInt(mp.style.top||165)-10)+'px';
+  sc.appendChild(el);setTimeout(()=>el.remove(),800);
+}
 
-  function speakKesha(txt){
-    if(!voiceEnabled||!('speechSynthesis'in window))return;
+function say(txt){
+  document.getElementById('speech').textContent=txt;
+  if(voiceEnabled&&'speechSynthesis'in window){
     try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ru-RU';u.pitch=1.45;u.rate=1.12;window.speechSynthesis.speak(u);}catch(e){}
   }
-  function toggleVoice(){
-    playSound('pop');voiceEnabled=!voiceEnabled;
-    const b=document.getElementById('voice-toggle-btn');
-    b.textContent=voiceEnabled?'🔊 Голос: ВКЛ':'🔇 Голос: ВЫКЛ';
-    b.style.background=voiceEnabled?'#10b981':'#64748b';
-  }
+}
+function toggleVoice(){voiceEnabled=!voiceEnabled;const b=document.getElementById('voice-toggle-btn');b.textContent=voiceEnabled?'🔊 Голос: ВКЛ':'🔇 Голос: ВЫКЛ';b.style.background=voiceEnabled?'#10b981':'#64748b';}
 
-  const outfits=[
-    `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/><polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/><polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>`,
-    `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#dc2626"/><rect x="76" y="112" width="8" height="42" fill="#fff"/><circle cx="80" cy="125" r="3" fill="#16a34a"/>`,
-    `<path d="M35 112 L125 112 L132 165 L28 165 Z" fill="#ef4444"/><path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#2563eb"/><polygon points="80,120 84,130 94,130 86,136 89,146 80,140 71,146 74,136 66,130 76,130" fill="#facc15"/>`,
-    `<path d="M44 108 L116 108 L118 156 L42 156 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="64" y="120" width="32" height="22" rx="4" fill="#38bdf8"/><circle cx="72" cy="131" r="3" fill="#ef4444"/><circle cx="88" cy="131" r="3" fill="#22c55e"/>`,
-    `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#171717"/><rect x="44" y="122" width="72" height="8" fill="#fff"/><rect x="44" y="138" width="72" height="8" fill="#fff"/>`,
-    `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#a855f7"/><circle cx="65" cy="130" r="6" fill="#facc15"/><circle cx="95" cy="130" r="6" fill="#facc15"/>`
-  ];
-
-  const hats=[
-    ``,
-    `<polygon points="50,25 110,25 80,-5" fill="#dc2626"/><rect x="46" y="20" width="68" height="8" rx="4" fill="#fff"/><circle cx="80" cy="-5" r="7" fill="#fff"/>`,
-    `<polygon points="52,24 62,4 74,20 80,2 86,20 98,4 108,24" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>`,
-    `<path d="M35 24 Q80 0 125 24 Z" fill="#171717"/><circle cx="80" cy="14" r="5" fill="#fff"/>`,
-    `<ellipse cx="80" cy="24" rx="46" ry="8" fill="#22c55e"/><rect x="56" y="8" width="48" height="16" rx="6" fill="#16a34a"/>`
-  ];
-
-  function getHeroSVG(hero,oIdx=0,hIdx=0){
-    if(hero==='fox'){
-      return `<svg viewBox="0 0 140 190" width="100%" height="100%">
-        <ellipse cx="105" cy="145" rx="22" ry="12" fill="#f43f5e" transform="rotate(-25 105 145)"/><circle cx="122" cy="136" r="8" fill="#fff"/>
-        <polygon points="22,48 42,8 60,40" fill="#f43f5e"/><polygon points="118,48 98,8 80,40" fill="#f43f5e"/>
-        <rect x="45" y="108" width="50" height="58" rx="18" fill="#fef3c7"/><rect x="44" y="148" width="52" height="18" rx="6" fill="#65a30d"/>
-        <circle cx="70" cy="130" r="7" fill="#f97316"/>
-        <ellipse cx="70" cy="68" rx="46" ry="40" fill="#f43f5e"/>
-        <circle cx="57" cy="62" r="6" fill="#fff"/><circle cx="83" cy="62" r="6" fill="#fff"/><circle cx="57" cy="62" r="3.5" fill="#000"/><circle cx="83" cy="62" r="3.5" fill="#000"/>
-        <ellipse cx="70" cy="76" rx="12" ry="8" fill="#171717"/><path d="M52 84 Q70 96 88 84" stroke="#fff" stroke-width="3.5" fill="none"/>
-      </svg>`;
-    }else if(hero==='tuchka'){
-      return `<svg viewBox="0 0 140 190" width="100%" height="100%">
-        <circle cx="34" cy="34" r="15" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><circle cx="106" cy="34" r="15" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
-        <rect x="40" y="104" width="60" height="62" rx="24" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
-        <rect x="24" y="24" width="92" height="84" rx="38" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
-        <circle cx="58" cy="56" r="4.5" fill="#000"/><circle cx="82" cy="56" r="4.5" fill="#000"/>
-        <ellipse cx="70" cy="70" rx="15" ry="11" fill="#78350f"/>
-      </svg>`;
-    }else if(hero==='sanya'){
-      return `<svg viewBox="0 0 140 190" width="100%" height="100%">
-        <ellipse cx="105" cy="148" rx="22" ry="11" fill="#64748b" transform="rotate(-20 105 148)"/>
-        <polygon points="26,46 44,12 60,40" fill="#64748b"/><polygon points="114,46 96,12 80,40" fill="#64748b"/>
-        <rect x="44" y="106" width="52" height="60" rx="20" fill="#64748b"/><rect x="44" y="108" width="52" height="14" rx="6" fill="#22c55e"/>
-        <rect x="24" y="24" width="92" height="84" rx="38" fill="#94a3b8"/><rect x="34" y="46" width="72" height="24" rx="12" fill="#1e293b"/>
-        <circle cx="56" cy="58" r="5" fill="#fff"/><circle cx="84" cy="58" r="5" fill="#fff"/><circle cx="56" cy="58" r="3" fill="#000"/><circle cx="84" cy="58" r="3" fill="#000"/>
-        <ellipse cx="70" cy="74" rx="10" ry="7" fill="#000"/>
-      </svg>`;
-    }else if(hero==='tsypa'){
-      return `<svg viewBox="0 0 100 120" width="100%" height="100%">
-        <ellipse cx="50" cy="78" rx="30" ry="32" fill="#facc15"/><circle cx="50" cy="48" r="23" fill="#facc15"/>
-        <circle cx="42" cy="45" r="4" fill="#000"/><circle cx="58" cy="45" r="4" fill="#000"/>
-        <polygon points="45,51 55,51 50,60" fill="#f97316"/>
-        <path d="M36 108 L32 118 M44 108 L44 118 M64 108 L68 118 M56 108 L56 118" stroke="#f97316" stroke-width="3"/>
-      </svg>`;
-    }else if(hero==='tsypusha'){
-      return `<svg viewBox="0 0 100 120" width="100%" height="100%">
-        <ellipse cx="50" cy="78" rx="30" ry="32" fill="#f472b6"/><circle cx="50" cy="48" r="23" fill="#f472b6"/>
-        <polygon points="40,24 50,30 40,34" fill="#ec4899"/><polygon points="60,24 50,30 60,34" fill="#ec4899"/>
-        <circle cx="42" cy="46" r="4" fill="#000"/><circle cx="58" cy="46" r="4" fill="#000"/>
-        <polygon points="45,52 55,52 50,60" fill="#fb923c"/>
-        <path d="M36 108 L32 118 M44 108 L44 118 M64 108 L68 118 M56 108 L56 118" stroke="#fb923c" stroke-width="3"/>
-      </svg>`;
-    }else{
-      return `<svg viewBox="0 0 160 210" width="100%" height="100%">
-        <circle cx="38" cy="35" r="16" fill="#f97316"/><circle cx="122" cy="35" r="16" fill="#f97316"/>
-        <rect x="20" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(20 30 120)"/>
-        <rect x="116" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(-20 130 120)"/>
-        <rect x="48" y="155" width="24" height="42" rx="8" fill="#f97316"/><rect x="88" y="155" width="24" height="42" rx="8" fill="#f97316"/>
-        <rect x="44" y="105" width="72" height="60" rx="22" fill="#f97316"/>
-        <g>${outfits[oIdx]||outfits[0]}</g>
-        <rect x="22" y="22" width="116" height="92" rx="42" fill="#f97316"/>
-        <circle cx="71" cy="54" r="7" fill="#fff"/><circle cx="89" cy="54" r="7" fill="#fff"/>
-        <circle cx="72" cy="54" r="4.5" fill="#000"/><circle cx="88" cy="54" r="4.5" fill="#000"/>
-        <rect x="62" y="61" width="36" height="26" rx="12" fill="#171717"/>
-        <path d="M106 76 Q116 86 104 96" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <g>${hats[hIdx]||''}</g>
-      </svg>`;
-    }
-  }
-
-  function openOnlineModal(){
-    playSound('pop');
-    generatedCode=String(Math.floor(1000+Math.random()*9000));
-    document.getElementById('gen-code-text').textContent=generatedCode;
-    document.getElementById('online-modal').style.display='flex';
-  }
-  function closeOnlineModal(){playSound('pop');document.getElementById('online-modal').style.display='none';}
-  function selectHero(h,el){playSound('pop');myHero=h;document.querySelectorAll('.char-opt').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
-
-  function setRoomMode(m){
-    playSound('pop');roomMode=m;
-    document.getElementById('m-create').classList.toggle('active',m==='create');
-    document.getElementById('m-join').classList.toggle('active',m==='join');
-    document.getElementById('box-create').style.display=m==='create'?'block':'none';
-    document.getElementById('box-join').style.display=m==='join'?'block':'none';
-  }
-
-  function setUsePass(yes){
-    playSound('pop');usePass=yes;
-    document.getElementById('p-yes').classList.toggle('active',yes);
-    document.getElementById('p-no').classList.toggle('active',!yes);
-    document.getElementById('create-pass-input').style.display=yes?'block':'none';
-  }
-
-  async function joinOnline(){
-    playSound('pop');
-    myNick=document.getElementById('nick-input').value.trim()||('Игрок_'+Math.floor(100+Math.random()*900));
-
-    if(roomMode==='create'){
-      roomCode=generatedCode;
-      const pwd=usePass?document.getElementById('create-pass-input').value.trim():'';
-      await fetch(`${DB_URL}/rooms/${roomCode}/meta.json`,{
-        method:'PUT',
-        body:JSON.stringify({pass:pwd,host:myNick,ts:Date.now()})
-      }).catch(()=>{});
-      activateOnlineSession();
-      alert('Комната создана! Твой код: '+roomCode+(pwd?' (Пароль: '+pwd+')':' (Без пароля)'));
-    }else{
-      const raw=document.getElementById('join-code-input').value.trim().toUpperCase().replace(/[^A-ZА-Я0-9]/g,'');
-      roomCode=raw||'GLOBAL';
-      if(roomCode!=='GLOBAL'){
-        const res=await fetch(`${DB_URL}/rooms/${roomCode}/meta.json`).then(r=>r.json()).catch(()=>null);
-        if(res&&res.pass){
-          const enteredPass=document.getElementById('join-pass-input').value.trim();
-          if(enteredPass!==res.pass){
-            alert('Неверный пароль от комнаты '+roomCode+'!');
-            return;
-          }
-        }
-      }
-      activateOnlineSession();
-    }
-  }
-
-  function activateOnlineSession(){
-    isOnline=true;
-    document.getElementById('scene').classList.add('online-active');
-    document.getElementById('my-nick-tag').textContent=myNick;
-    document.getElementById('my-avatar').innerHTML=getHeroSVG(myHero,outfitIdx,hatIdx);
-    document.getElementById('online-modal').style.display='none';
-    document.getElementById('online-btn').style.background='#22c55e';
-    syncMyState();setInterval(syncMyState,3000);setInterval(pollOnlineData,2000);pollOnlineData();
-    say(roomCode==='GLOBAL'?'Мы в общей комнате!':'Код комнаты: '+roomCode);
-  }
-
-  function syncMyState(){
-    if(!isOnline)return;
-    const mp=document.getElementById('my-player');
-    fetch(`${DB_URL}/rooms/${roomCode}/players/${myId}.json`,{
-      method:'PUT',
-      body:JSON.stringify({nick:myNick,hero:myHero,loc:currentLoc,x:parseInt(mp.style.left||165),y:parseInt(mp.style.top||165),outfit:outfitIdx,hat:hatIdx,ts:Date.now()})
-    }).catch(()=>{});
-  }
-
-  function pollOnlineData(){
-    if(!isOnline)return;
-    fetch(`${DB_URL}/rooms/${roomCode}/players.json`).then(r=>r.json()).then(data=>{
-      data=data||{};const c=document.getElementById('remote-players');c.innerHTML='';let cnt=1,now=Date.now();
-      for(let id in data){
-        if(id===myId)continue;const p=data[id];
-        if(!p||now-(p.ts||0)>25000)continue;
-        if(p.loc===currentLoc){
-          cnt++;const w=document.createElement('div');w.className='player-wrap';
-          w.style.left=(p.x||100)+'px';w.style.top=(p.y||160)+'px';
-          w.innerHTML=`<div class="nick-tag">${esc(p.nick)}</div><div style="width:120px;height:155px">${getHeroSVG(p.hero,p.outfit,p.hat)}</div>`;
-          c.appendChild(w);
-        }
-      }
-      document.getElementById('online-btn').textContent=`🟢 ${roomCode==='GLOBAL'?'Общая':roomCode}: ${cnt}`;
-    }).catch(()=>{});
-    if(chatMode==='global'){
-      fetch(`${DB_URL}/rooms/${roomCode}/chat.json`).then(r=>r.json()).then(d=>renderGlobalChat(d||{})).catch(()=>{});
-    }
-  }
-
-  function esc(s){return String(s).replace(/[&<>'"]/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t]));}
-
-  function renderGlobalChat(msgs){
-    const box=document.getElementById('chat-messages');box.innerHTML='';
-    const keys=Object.keys(msgs).slice(-25);
-    if(!keys.length){box.innerHTML='<div class="msg other">Напиши первым в чат комнаты!</div>';return;}
-    keys.forEach(k=>{
-      const m=msgs[k];if(!m)return;const d=document.createElement('div');
-      d.className='msg '+(m.uid===myId?'me':'other');
-      d.innerHTML=`<span class="msg-author">${esc(m.nick)}</span>${esc(m.text)}`;box.appendChild(d);
-    });
-    box.scrollTop=box.scrollHeight;
-  }
-
-  function renderKeshaChat(){
-    const box=document.getElementById('chat-messages');box.innerHTML='';
-    keshaBotHistory.forEach(m=>{
-      const d=document.createElement('div');d.className='msg '+(m.me?'me':'other');
-      d.innerHTML=`<span class="msg-author">${esc(m.sender)}</span>${esc(m.text)}`;box.appendChild(d);
-    });
-    box.scrollTop=box.scrollHeight;
-  }
-
-  function switchChatTab(m){
-    playSound('pop');chatMode=m;
-    document.getElementById('tab-global').classList.toggle('active',m==='global');
-    document.getElementById('tab-kesha').classList.toggle('active',m==='kesha');
-    if(m==='global'){
-      if(!isOnline)document.getElementById('chat-messages').innerHTML='<div class="msg other">Нажми сначала <b>«🌐 Онлайн»</b> в углу!</div>';
-      else pollOnlineData();
-    }else renderKeshaChat();
-  }
-
-  function toggleChat(o){playSound('pop');document.getElementById('chat-modal').style.display=o?'flex':'none';if(o)switchChatTab(chatMode);}
-
-  function sendMsg(){
-    const inp=document.getElementById('chat-input'),txt=inp.value.trim();if(!txt)return;
-    playSound('pop');inp.value='';
-    if(chatMode==='global'){
-      if(!isOnline){openOnlineModal();return;}
-      fetch(`${DB_URL}/rooms/${roomCode}/chat.json`,{method:'POST',body:JSON.stringify({uid:myId,nick:myNick,text:txt,ts:Date.now()})}).then(()=>pollOnlineData()).catch(()=>{});
-    }else{
-      keshaBotHistory.push({sender:myNick,text:txt,me:true});renderKeshaChat();
-      setTimeout(()=>{
-        const l=txt.toLowerCase();let r='Ого! Давай сделаем из этого мега-прибор!';
-        if(l.includes('привет'))r='Привет-привет! Как дела?';
-        else if(l.includes('саня')||l.includes('саню'))r='Саня классный енот, с ним весело!';
-        else if(l.includes('цыпуш'))r='Цыпуша такая милая розовая птичка!';
-        else if(l.includes('пряник'))r='Пряники — лучшее топливо для изобретателя!';
-        keshaBotHistory.push({sender:'Кеша',text:r,me:false});
-        if(chatMode==='kesha')renderKeshaChat();speakKesha(r);
-      },300);
-    }
-  }
-
-  function updateUI(){for(let k in stats){stats[k]=Math.max(0,Math.min(100,stats[k]));document.getElementById('v-'+k).textContent=stats[k];document.getElementById('b-'+k).style.width=stats[k]+'%';}}
-  function say(t){document.getElementById('speech').textContent=t;speakKesha(t);}
-
-  function changeLocation(loc){
-    playSound('pop');currentLoc=loc;
-    document.getElementById('scene').className='bg-'+loc+(isOnline?' online-active':'');
-    document.getElementById('bed').style.display=loc==='room'?'block':'none';
-    document.getElementById('bathtub-svg').style.display=loc==='bath'?'block':'none';
-    document.getElementById('fridge-svg').style.display=loc==='kitchen'?'block':'none';
-    document.getElementById('table-set-svg').style.display=loc==='kitchen'?'block':'none';
-    document.getElementById('tsypa').style.display=loc==='room'?'block':'none';
-    document.getElementById('tsypusha').style.display=loc==='room'?'block':'none';
-    const act=document.getElementById('context-actions');
-    if(loc==='room'){act.innerHTML=`<button class="btn" onclick="sleepKesha()">💤 Поспать</button><button class="btn" onclick="say('Цыпа и Цыпуша, привет!')">🐥 Поиграть с птенцами</button>`;say('Мы дома! Нажми на кровать или птенцов!');}
-    else if(loc==='kitchen'){act.innerHTML=`<button class="btn" onclick="feed(20,'Вкусный пряник!')">🍪 Пряник</button><button class="btn" onclick="feed(15,'Свежий компот!')">🥤 Компот</button>`;say('Нажми на холодильник или стол!');}
-    else if(loc==='bath'){act.innerHTML=`<button class="btn" onclick="splashBath()">💦 Помыться</button>`;say('Перетащи героя в ванну!');}
-    else if(loc==='school'){act.innerHTML=`<button class="btn" onclick="feed(18,'Съел ланч-бокс!')">🍱 Ланч-бокс</button>`;say('Мы в школе на перемене!');}
-    else if(loc==='canteen'){act.innerHTML=`<button class="btn" onclick="feed(25,'Вкусный обед!')">🍲 Обед</button>`;say('Школьная столовая!');}
-    else if(loc==='park'){act.innerHTML=`<button class="btn" onclick="playPark()">🛝 Горка</button>`;say('Гуляем в парке!');}
-    else if(loc==='fox'){act.innerHTML=`<button class="btn" onclick="feed(20,'Пирог у Лисички!')">🥧 Пирог</button>`;say('В гостях у Лисички!');}
-    else if(loc==='tuchka'){act.innerHTML=`<button class="btn" onclick="playPark()">🌿 Шишки</button>`;say('В гостях у Тучки!');}
-    else if(loc==='sanya'){act.innerHTML=`<button class="btn" onclick="playPark()">🦝 Шалости с Саней</button>`;say('В гостях у енота Сани!');}
-    syncMyState();
-  }
-
-  function feed(v,m){playSound('eat');spawnFX('🍪');stats.hunger+=v;stats.happy+=5;say(m);updateUI();}
-  function sleepKesha(){playSound('pop');spawnFX('💤');stats.energy+=30;const mp=document.getElementById('my-player');mp.style.left='30px';mp.style.top='180px';say('Хр-р-р... Выспался!');updateUI();syncMyState();}
-  function playPark(){spawnFX('⭐');stats.happy+=15;stats.energy-=10;say('Уи-и-и! Весело!');updateUI();}
-  function useTool(){spawnFX('⚙️');stats.happy+=12;say('Собираю мега-прибор!');updateUI();}
-  let lastSplash=0;
-  function splashBath(){if(Date.now()-lastSplash<900)return;lastSplash=Date.now();playSound('splash');spawnFX('🫧');document.getElementById('bath-water').style.display='block';const mp=document.getElementById('my-player');mp.style.left='215px';mp.style.top='180px';stats.clean=100;stats.happy+=10;say('Бултых! Тёплая водичка!');updateUI();syncMyState();}
-  function changeClothes(){spawnFX('✨');outfitIdx=(outfitIdx+1)%outfits.length;document.getElementById('c-num').textContent=outfitIdx+1;document.getElementById('my-avatar').innerHTML=getHeroSVG(myHero,outfitIdx,hatIdx);say('Новый костюм!');syncMyState();}
-  function changeHat(){spawnFX('🎩');hatIdx=(hatIdx+1)%hats.length;document.getElementById('h-num').textContent=hatIdx+1;document.getElementById('my-avatar').innerHTML=getHeroSVG(myHero,outfitIdx,hatIdx);say('Новая шляпа!');syncMyState();}
-
-  let gearTimer;
-  function openPhone(){document.getElementById('phone-modal').style.display='flex';gearScore=0;document.getElementById('gear-score').textContent=0;spawnGear();gearTimer=setInterval(spawnGear,1100);}
-  function closePhone(){playSound('pop');document.getElementById('phone-modal').style.display='none';clearInterval(gearTimer);}
-  function spawnGear(){const a=document.getElementById('gear-area'),g=document.createElement('div');g.className='gear-target';g.textContent='⚙️';g.style.left=Math.random()*(a.clientWidth-36)+'px';g.style.top=Math.random()*(a.clientHeight-36)+'px';g.onclick=()=>{playSound('pop');gearScore++;document.getElementById('gear-score').textContent=gearScore;stats.happy+=2;updateUI();g.remove();};a.appendChild(g);setTimeout(()=>{if(g.parentNode)g.remove();},1500);}
-
-  const mp=document.getElementById('my-player'),sc=document.getElementById('scene');let drag=false,ox=0,oy=0,ls=0;
-  mp.addEventListener('pointerdown',e=>{drag=true;const r=mp.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;mp.setPointerCapture(e.pointerId);});
-  mp.addEventListener('pointermove',e=>{
-    if(!drag)return;const sr=sc.getBoundingClientRect();
-    let x=Math.max(0,Math.min(sr.width-mp.clientWidth,e.clientX-sr.left-ox)),y=Math.max(0,Math.min(sr.height-mp.clientHeight,e.clientY-sr.top-oy));
-    mp.style.left=x+'px';mp.style.top=y+'px';
-    if(Date.now()-ls>150){ls=Date.now();syncMyState();}
-    const tub=document.getElementById('bathtub-svg');
-    if(tub.style.display!=='none'){const kr=mp.getBoundingClientRect(),tr=tub.getBoundingClientRect();if(kr.right>tr.left&&kr.left<tr.right&&kr.bottom>tr.top&&kr.top<tr.bottom)splashBath();}
+function updateStats(){
+  ['hunger','energy','clean','happy'].forEach(k=>{
+    stats[k]=Math.max(0,Math.min(100,stats[k]));
+    document.getElementById('v-'+k).textContent=stats[k];
+    document.getElementById('b-'+k).style.width=stats[k]+'%';
   });
-  mp.addEventListener('pointerup',()=>{drag=false;syncMyState();});
+}
 
-  document.getElementById('my-avatar').innerHTML=getHeroSVG('kesha',0,0);
-  changeLocation('room');
+const outfits=[
+  `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#1d4ed8"/><polygon points="65,120 73,130 65,140 57,130" fill="#60a5fa"/><polygon points="95,120 103,130 95,140 87,130" fill="#60a5fa"/>`,
+  `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#dc2626"/><rect x="76" y="112" width="8" height="42" fill="#fff"/>`,
+  `<path d="M35 112 L125 112 L132 165 L28 165 Z" fill="#ef4444"/><path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#2563eb"/>`,
+  `<path d="M44 108 L116 108 L118 156 L42 156 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="64" y="120" width="32" height="22" rx="4" fill="#38bdf8"/>`,
+  `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#171717"/><rect x="44" y="125" width="72" height="8" fill="#fff"/>`,
+  `<path d="M45 110 Q80 116 115 110 L118 152 Q80 158 42 152 Z" fill="#a855f7"/><circle cx="80" cy="130" r="8" fill="#facc15"/>`
+];
+const hats=[
+  ``,
+  `<polygon points="50,25 110,25 80,-5" fill="#dc2626"/><rect x="46" y="20" width="68" height="8" rx="4" fill="#fff"/><circle cx="80" cy="-5" r="7" fill="#fff"/>`,
+  `<polygon points="52,24 62,4 74,20 80,2 86,20 98,4 108,24" fill="#facc15"/>`,
+  `<path d="M35 24 Q80 0 125 24 Z" fill="#171717"/>`,
+  `<ellipse cx="80" cy="24" rx="46" ry="8" fill="#22c55e"/><rect x="56" y="8" width="48" height="16" rx="6" fill="#16a34a"/>`
+];
+
+function getHeroSVG(hero,oIdx=0,hIdx=0){
+  if(hero==='fox')return `<svg viewBox="0 0 140 190" width="100%" height="100%"><ellipse cx="105" cy="145" rx="22" ry="12" fill="#f43f5e" transform="rotate(-25 105 145)"/><circle cx="122" cy="136" r="8" fill="#fff"/><polygon points="22,48 42,8 60,40" fill="#f43f5e"/><polygon points="118,48 98,8 80,40" fill="#f43f5e"/><rect x="45" y="108" width="50" height="58" rx="18" fill="#fef3c7"/><rect x="44" y="148" width="52" height="18" rx="6" fill="#65a30d"/><ellipse cx="70" cy="68" rx="46" ry="40" fill="#f43f5e"/><circle cx="57" cy="62" r="6" fill="#fff"/><circle cx="83" cy="62" r="6" fill="#fff"/><circle cx="57" cy="62" r="3.5" fill="#000"/><circle cx="83" cy="62" r="3.5" fill="#000"/><ellipse cx="70" cy="76" rx="11" ry="7" fill="#171717"/></svg>`;
+  if(hero==='tuchka')return `<svg viewBox="0 0 140 190" width="100%" height="100%"><circle cx="34" cy="34" r="15" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><circle cx="106" cy="34" r="15" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><rect x="40" y="104" width="60" height="62" rx="24" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><rect x="42" y="106" width="56" height="12" rx="5" fill="#3b82f6"/><rect x="24" y="24" width="92" height="84" rx="38" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><rect x="25" y="38" width="90" height="8" fill="#3b82f6"/><circle cx="58" cy="58" r="4.5" fill="#000"/><circle cx="82" cy="58" r="4.5" fill="#000"/><ellipse cx="70" cy="72" rx="14" ry="10" fill="#78350f"/></svg>`;
+  if(hero==='sanya')return `<svg viewBox="0 0 140 190" width="100%" height="100%"><ellipse cx="105" cy="148" rx="22" ry="11" fill="#64748b" transform="rotate(-20 105 148)"/><polygon points="26,46 44,12 60,40" fill="#64748b"/><polygon points="114,46 96,12 80,40" fill="#64748b"/><rect x="44" y="106" width="52" height="60" rx="20" fill="#64748b"/><rect x="44" y="108" width="52" height="14" rx="6" fill="#22c55e"/><rect x="24" y="24" width="92" height="84" rx="38" fill="#94a3b8"/><rect x="34" y="46" width="72" height="24" rx="12" fill="#1e293b"/><circle cx="56" cy="58" r="5" fill="#fff"/><circle cx="84" cy="58" r="5" fill="#fff"/><circle cx="56" cy="58" r="3" fill="#000"/><circle cx="84" cy="58" r="3" fill="#000"/><ellipse cx="70" cy="74" rx="10" ry="7" fill="#000"/></svg>`;
+  return `<svg viewBox="0 0 160 210" width="100%" height="100%"><circle cx="38" cy="35" r="16" fill="#f97316"/><circle cx="122" cy="35" r="16" fill="#f97316"/><rect x="20" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(20 30 120)"/><rect x="116" y="115" width="24" height="40" rx="12" fill="#f97316" transform="rotate(-20 130 120)"/><rect x="48" y="155" width="24" height="42" rx="8" fill="#f97316"/><rect x="88" y="155" width="24" height="42" rx="8" fill="#f97316"/><rect x="44" y="105" width="72" height="60" rx="22" fill="#f97316"/><g>${outfits[oIdx]||outfits[0]}</g><rect x="22" y="22" width="116" height="92" rx="42" fill="#f97316"/><circle cx="71" cy="54" r="7" fill="#fff"/><circle cx="89" cy="54" r="7" fill="#fff"/><circle cx="72" cy="54" r="4.5" fill="#000"/><circle cx="88" cy="54" r="4.5" fill="#000"/><rect x="62" y="61" width="36" height="26" rx="12" fill="#171717"/><path d="M106 76 Q116 86 104 96" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><g>${hats[hIdx]||''}</g></svg>`;
+}
+
+function renderMyAvatar(){document.getElementById('my-avatar').innerHTML=getHeroSVG(myHero,outfitIdx,hatIdx);}
+function changeClothes(){outfitIdx=(outfitIdx+1)%outfits.length;document.getElementById('c-num').textContent=outfitIdx+1;renderMyAvatar();say('Новый костюм!');}
+function changeHat(){hatIdx=(hatIdx+1)%hats.length;document.getElementById('h-num').textContent=hatIdx+1;renderMyAvatar();say('Новая шляпа!');}
+
+/* Ремонт */
+function openRepair(){document.getElementById('repair-modal').style.display='flex';}
+function closeRepair(){document.getElementById('repair-modal').style.display='none';}
+function toggleDecor(id,btn){
+  decorState[id]=!decorState[id];
+  btn.classList.toggle('on',decorState[id]);
+  updateDecorVisibility();
+  say(decorState[id]?'Ух ты, красиво получилось!':'Убрали предмет!');
+}
+function updateDecorVisibility(){
+  ['tree','rug','pic','lamp'].forEach(k=>{
+    document.getElementById('dec-'+k).style.display=(currentLoc==='room'&&decorState[k])?'block':'none';
+  });
+}
+
+/* Локации и Ванная */
+function changeLocation(loc){
+  currentLoc=loc;
+  const sc=document.getElementById('scene');
+  sc.className='bg-'+loc;
+  const mp=document.getElementById('my-player');
+  mp.style.left='165px';mp.style.top='165px';
+  document.getElementById('bed').style.display=loc==='room'?'block':'none';
+  document.getElementById('tsypa').style.display=loc==='room'?'block':'none';
+  document.getElementById('tsypusha').style.display=loc==='room'?'block':'none';
+  document.getElementById('fridge-svg').style.display=loc==='kitchen'?'block':'none';
+  document.getElementById('table-set-svg').style.display=loc==='kitchen'?'block':'none';
+  document.getElementById('bathtub-svg').style.display=loc==='bath'?'block':'none';
+  updateDecorVisibility();
+
+  const act=document.getElementById('context-actions');
+  if(loc==='bath'){
+    act.innerHTML=`<button class="btn" onclick="splashBath()">💦 Плюхнуться в ванну</button><button class="btn" onclick="brushTeeth()">🪥 Почистить зубы</button>`;
+    say('Мы в ванной! Нажми на ванну или почисти зубы!');
+  }else if(loc==='room'){
+    act.innerHTML=`<button class="btn" onclick="sleepKesha()">💤 Поспать</button><button class="btn" onclick="playHappy()">🐥 Поиграть с птенцами</button>`;
+    say('Мы дома! Нажми на кровать или птенцов!');
+  }else if(loc==='kitchen'||loc==='canteen'){
+    act.innerHTML=`<button class="btn" onclick="feed(25,'Ммм, вкуснятина!')">🍪 Съесть пряник</button><button class="btn" onclick="feed(15,'Свежий чай!')">🍵 Попить чаю</button>`;
+    say('Время подкрепиться!');
+  }else{
+    act.innerHTML=`<button class="btn" onclick="playHappy()">🎉 Повеселиться</button><button class="btn" onclick="feed(15,'Перекусили!')">🍎 Яблоко</button>`;
+    say('Отличная прогулка!');
+  }
+}
+
+function splashBath(){
+  playSound('splash');
+  const mp=document.getElementById('my-player');
+  mp.style.left='235px';mp.style.top='215px';
+  spawnFX('💦');setTimeout(()=>spawnFX('🫧'),200);
+  stats.clean+=25;stats.happy+=10;updateStats();
+  say('Бултых!! Как здорово плюхаться в пене!');
+  setTimeout(()=>{if(currentLoc==='bath'){mp.style.left='165px';mp.style.top='165px';}},1800);
+}
+
+function brushTeeth(){
+  playSound('pop');
+  const fx=document.getElementById('toothbrush-fx');
+  fx.style.display='block';
+  spawnFX('✨');
+  stats.clean+=15;updateStats();
+  say('Чистим-чистим зубки! Вжик-вжик!');
+  setTimeout(()=>{fx.style.display='none';spawnFX('😁');},2200);
+}
+
+function sleepKesha(){stats.energy+=30;updateStats();spawnFX('💤');say('Хр-р-р... Выспался на все сто!');}
+function feed(n,msg){stats.hunger+=n;updateStats();spawnFX('😋');say(msg);}
+function playHappy(){stats.happy+=20;stats.energy-=5;updateStats();spawnFX('🎉');say('Ура! Весело играем!');}
+
+/* Телефон и 3 мини-игры */
+function openPhone(){document.getElementById('phone-modal').style.display='flex';startPhoneGame('gears');}
+function closePhone(){clearInterval(gameTimer);document.getElementById('phone-modal').style.display='none';}
+
+function startPhoneGame(type){
+  clearInterval(gameTimer);
+  ['gears','catch','simon'].forEach(t=>document.getElementById('pt-'+t).classList.toggle('active',t===type));
+  const scr=document.getElementById('phone-screen');scr.innerHTML='';
+  if(type==='gears'){
+    gameTimer=setInterval(()=>{
+      const g=document.createElement('div');g.className='gear-target';g.textContent='⚙️';
+      g.style.left=Math.random()*80+'%';g.style.top=Math.random()*80+'%';
+      g.onclick=()=>{phoneScore++;document.getElementById('phone-score').textContent=phoneScore;stats.happy+=2;updateStats();g.remove();};
+      scr.appendChild(g);setTimeout(()=>g.remove(),1400);
+    },850);
+  }else if(type==='catch'){
+    let bx=45;
+    scr.innerHTML=`<div id="basket" style="left:45%">🧺</div>`;
+    scr.ontouchmove=e=>{const r=scr.getBoundingClientRect();bx=Math.max(5,Math.min(82,((e.touches[0].clientX-r.left)/r.width)*100-8));document.getElementById('basket').style.left=bx+'%';};
+    scr.onmousemove=e=>{const r=scr.getBoundingClientRect();bx=Math.max(5,Math.min(82,((e.clientX-r.left)/r.width)*100-8));document.getElementById('basket').style.left=bx+'%';};
+    gameTimer=setInterval(()=>{
+      const it=document.createElement('div');it.className='fall-item';it.textContent=Math.random()>.25?'🍪':'🍎';
+      let ix=Math.random()*82,iy=0;it.style.left=ix+'%';it.style.top='0px';scr.appendChild(it);
+      const fall=setInterval(()=>{
+        iy+=6;it.style.top=iy+'px';
+        if(iy>scr.clientHeight-45&&Math.abs(ix-bx)<18){clearInterval(fall);it.remove();phoneScore+=2;document.getElementById('phone-score').textContent=phoneScore;stats.happy+=2;updateStats();}
+        else if(iy>scr.clientHeight){clearInterval(fall);it.remove();}
+      },30);
+    },1100);
+  }else if(type==='simon'){
+    const cols=['#ef4444','#22c55e','#3b82f6','#facc15'],ems=['🔴','🟢','🔵','🟡'];
+    scr.innerHTML=`<div id="sim-info" style="font-size:12px;margin-bottom:8px">Запомни порядок!</div><div class="sim-grid">${cols.map((c,i)=>`<button class="sim-btn" id="sb-${i}" style="background:${c}">${ems[i]}</button>`).join('')}</div>`;
+    let seq=[],step=0,lock=true;
+    const nextRound=()=>{
+      lock=true;step=0;seq.push(Math.floor(Math.random()*4));
+      document.getElementById('sim-info').textContent='Смотри... ('+seq.length+')';
+      seq.forEach((v,idx)=>setTimeout(()=>{
+        const b=document.getElementById('sb-'+v);if(!b)return;b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),350);
+        if(idx===seq.length-1)setTimeout(()=>{lock=false;document.getElementById('sim-info').textContent='Повтори!';},400);
+      },(idx+1)*650));
+    };
+    [0,1,2,3].forEach(i=>{
+      document.getElementById('sb-'+i).onclick=()=>{
+        if(lock)return;
+        const b=document.getElementById('sb-'+i);b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),200);
+        if(i===seq[step]){step++;if(step===seq.length){phoneScore+=5;document.getElementById('phone-score').textContent=phoneScore;stats.happy+=5;updateStats();setTimeout(nextRound,600);}}
+        else{document.getElementById('sim-info').textContent='Ошибка! Начинаем заново';seq=[];setTimeout(nextRound,900);}
+      };
+    });
+    setTimeout(nextRound,500);
+  }
+}
+
+/* Чат и Онлайн */
+function toggleChat(open){document.getElementById('chat-modal').style.display=open?'flex':'none';if(open)renderChat();}
+function switchChatTab(m){chatMode=m;document.getElementById('tab-kesha').classList.toggle('active',m==='kesha');document.getElementById('tab-global').classList.toggle('active',m==='global');renderChat();}
+function renderChat(){
+  const box=document.getElementById('chat-messages');
+  box.innerHTML=keshaBotHistory.map(m=>`<div class="msg ${m.me?'me':'other'}"><b>${m.sender}:</b> ${m.text}</div>`).join('');
+  box.scrollTop=box.scrollHeight;
+}
+function sendMsg(){
+  const inp=document.getElementById('chat-input'),txt=inp.value.trim();if(!txt)return;
+  keshaBotHistory.push({sender:myNick,text:txt,me:true});inp.value='';
+  if(chatMode==='kesha'){
+    const low=txt.toLowerCase();
+    let ans='Эврика! Отличная идея, надо проверить в лаборатории!';
+    if(low.includes('ванн')||low.includes('зуб'))ans='В ванной можно поплюхаться в пене и почистить зубы до блеска!';
+    else if(low.includes('ёлк')||low.includes('ремонт'))ans='Нажми кнопку «Ремонт» внизу — там можно поставить нарядную ёлку!';
+    keshaBotHistory.push({sender:'Кеша',text:ans,me:false});say(ans);
+  }
+  renderChat();
+}
+function openOnlineModal(){generatedCode=String(Math.floor(1000+Math.random()*9000));document.getElementById('gen-code-text').textContent=generatedCode;document.getElementById('online-modal').style.display='flex';}
+function closeOnlineModal(){document.getElementById('online-modal').style.display='none';}
+function selectHero(h,el){myHero=h;document.querySelectorAll('.char-opt').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+function setRoomMode(m){roomMode=m;document.getElementById('m-create').classList.toggle('active',m==='create');document.getElementById('m-join').classList.toggle('active',m==='join');document.getElementById('box-create').style.display=m==='create'?'block':'none';document.getElementById('box-join').style.display=m==='join'?'block':'none';}
+function setUsePass(yes){usePass=yes;document.getElementById('p-yes').classList.toggle('active',yes);document.getElementById('p-no').classList.toggle('active',!yes);document.getElementById('create-pass-input').style.display=yes?'block':'none';}
+function joinOnline(){
+  myNick=document.getElementById('nick-input').value.trim()||'Кеша';
+  document.getElementById('scene').classList.add('online-active');
+  document.getElementById('my-nick-tag').textContent=myNick;
+  renderMyAvatar();closeOnlineModal();
+  document.getElementById('online-btn').style.background='#22c55e';
+  say('Онлайн режим включён! Код: '+generatedCode);
+}
+
+renderMyAvatar();
+changeLocation('room');
 </script>
 </body>
 </html>
