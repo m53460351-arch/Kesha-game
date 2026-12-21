@@ -503,55 +503,6 @@ sendMsg=async function(){
   if(npc==='kesha')say(ans);
   renderChat();
 };
- /* === ДРУЗЬЯ В ГОСТЯХ И УМНЫЙ ИИ-ЧАТ === */
-const npcHost=document.createElement('div');
-npcHost.style.cssText='position:absolute;right:25px;bottom:35px;width:120px;height:155px;z-index:14;cursor:pointer;display:none';
-sc.appendChild(npcHost);
-
-const oldChangeLoc=changeLocation;
-changeLocation=function(loc){
-  oldChangeLoc(loc);
-  const greetings={
-    fox:'Лисичка: Привет, Кеша! Как здорово, что ты зашёл в гости!',
-    tuchka:'Тучка: Здравствуй, друг! Рад видеть тебя в своей берлоге!',
-    sanya:'Саня: Йоу, Кеша! Погнали веселиться!'
-  };
-  if(greetings[loc]){
-    npcHost.innerHTML=getHeroSVG(loc);
-    npcHost.style.display='block';
-    npcHost.onclick=()=>{spawnFX('❤️');say(greetings[loc]);};
-  }else{
-    npcHost.style.display='none';
-  }
-};
-changeLocation(currentLoc);
-
-sendMsg=async function(){
-  const inp=document.getElementById('chat-input'),txt=inp.value.trim();if(!txt)return;
-  const npc=chatNpc,names={kesha:'Кеша',fox:'Лисичка',tuchka:'Тучка',sanya:'Саня'};
-  const roles={kesha:'Ты медвежонок Кеша из Ми-ми-мишек, изобретатель.',fox:'Ты Лисичка из Ми-ми-мишек, добрая и любишь пироги.',tuchka:'Ты белый медвежонок Тучка из Ми-ми-мишек, любишь природу.',sanya:'Ты енот Саня из Ми-ми-мишек, весёлый выдумщик.'};
-  const fallback={
-    kesha:['Эврика! Отличная идея, давай соберём для этого новый прибор!','Ого! Надо срочно проверить это в моей лаборатории, только подкрепимся пряниками!','Звучит круто! Тучка говорит подумать, а я говорю — пора испытывать!'],
-    fox:['Ой, как здорово! Приходи ко мне на полянку, я как раз испекла малиновый пирог!','Какая чудесная мысль! Давай сделаем это вместе с Цыпой!','Хи-хи, мне очень нравится! Ты такой классный друг!'],
-    tuchka:['Мудрая мысль, друг. Природа подсказывает, что у нас всё получится!','Как интересно! Посмотри на облака — они сегодня похожи на твои идеи.','Спокойствие и дружба помогут нам в любом приключении!'],
-    sanya:['Ха-ха, вот это да! Давай устроим супер-челлендж или весёлый розыгрыш!','Крутяк! Я уже придумал, как сделать это ещё веселее!','Ого, ты умеешь удивлять! Погнали играть!']
-  };
-  chatLogs[npc].push({s:myNick,t:txt,me:true});inp.value='';
-  chatLogs[npc].push({s:names[npc],t:'Печатает...',me:false});renderChat();
-  let ans='';
-  try{
-    const prompt=`${roles[npc]} Ответь коротко (1-2 предложения) ребёнку на русском: ${txt}`;
-    const res=await fetch(AI_URL+encodeURIComponent(prompt)+'?model=openai');
-    const raw=(await res.text()).trim();
-    if(raw && !raw.startsWith('{') && !raw.includes('error')) ans=raw;
-  }catch(e){}
-  if(!ans){const arr=fallback[npc];ans=arr[Math.floor(Math.random()*arr.length)];}
-  chatLogs[npc][chatLogs[npc].length-1].t=ans;
-  if(npc==='kesha')say(ans);
-  renderChat();
-};
-
- 
 </script>
 </body>
 </html>
